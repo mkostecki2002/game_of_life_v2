@@ -13,6 +13,11 @@
             <name>Mikołaj Kostecki</name>
             <email>252942@edu.p.lodz.pl</email>
         </developer>
+        <developer>
+            <id>252936</id>
+            <name>Szymon Graczyk</name>
+            <email>252936@edu.p.lodz.pl</email>
+        </developer>
     </developers>
     <description>Projekt grupy laboratoryjnej LCH_PN_1400_4</description>
 
