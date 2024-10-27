@@ -3,8 +3,6 @@ package org.example;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import static org.junit.jupiter.api.Assertions.*;
-
 class GameOfLifeBoardTest {
 
     @Test
@@ -28,7 +26,7 @@ class GameOfLifeBoardTest {
     }
 
     @Test
-    void doStepTest() {
+    void doSimulationStepTest() {
         GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(5,5);
         boolean [][] testBoard = {
                 {true,false,false,false,true},
@@ -38,12 +36,15 @@ class GameOfLifeBoardTest {
                 {true,true,false,false,true},
         };
         gameOfLifeBoardTest.setBoard(testBoard);
-        gameOfLifeBoardTest.doStep();
+        gameOfLifeBoardTest.doSimulationStep();
+        boolean [][] testBoard2 = gameOfLifeBoardTest.getBoard();
 
-        Assertions.assertTrue(gameOfLifeBoardTest.getBoard()[2][0]);
-        Assertions.assertTrue(gameOfLifeBoardTest.getBoard()[1][1]);
+        Assertions.assertTrue(testBoard2[2][0]);
+        Assertions.assertTrue(testBoard2[1][1]);
 
-        Assertions.assertFalse(gameOfLifeBoardTest.getBoard()[4][4]);
-        Assertions.assertFalse(gameOfLifeBoardTest.getBoard()[2][2]);
+        Assertions.assertFalse(testBoard2[4][4]);
+        Assertions.assertFalse(testBoard2[2][2]);
+
+        Assertions.assertFalse(testBoard2[2][1]);
     }
 }
