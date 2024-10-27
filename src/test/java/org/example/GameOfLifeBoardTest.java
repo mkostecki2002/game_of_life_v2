@@ -7,8 +7,9 @@ class GameOfLifeBoardTest {
 
     @Test
     void GameOfLifeBoardConstructorTest(){
-        GameOfLifeBoard golbTest1 = new GameOfLifeBoard(4,4);
-        GameOfLifeBoard golbTest2 = new GameOfLifeBoard(4,4);
+        PlainGameOfLifeSimulator sim = new PlainGameOfLifeSimulator();
+        GameOfLifeBoard golbTest1 = new GameOfLifeBoard(4,4, sim);
+        GameOfLifeBoard golbTest2 = new GameOfLifeBoard(4,4, sim);
 
         boolean [][] golbTest1Board = golbTest1.getBoard();
         boolean [][] golbTest2Board = golbTest2.getBoard();
@@ -27,7 +28,8 @@ class GameOfLifeBoardTest {
 
     @Test
     void doSimulationStepTest() {
-        GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(5,5);
+        PlainGameOfLifeSimulator sim = new PlainGameOfLifeSimulator();
+        GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(5,5, sim);
         boolean [][] testBoard = {
                 {true,false,false,false,true},
                 {false,false,false,true,true},
@@ -46,5 +48,20 @@ class GameOfLifeBoardTest {
         Assertions.assertFalse(testBoard2[2][2]);
 
         Assertions.assertFalse(testBoard2[2][1]);
+    }
+
+    @Test
+    void GetterAndSetterTest(){
+        PlainGameOfLifeSimulator sim = new PlainGameOfLifeSimulator();
+        GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(2,2, sim);
+        boolean [][] testBoard = {
+                {false,false},
+                {false,false},
+        };
+        gameOfLifeBoardTest.setBoard(testBoard);
+        gameOfLifeBoardTest.get(0,0);
+        Assertions.assertFalse(gameOfLifeBoardTest.get(0,0));
+        gameOfLifeBoardTest.set(0,0,true);
+        Assertions.assertTrue(gameOfLifeBoardTest.get(0,0));
     }
 }

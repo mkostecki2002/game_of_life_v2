@@ -1,6 +1,7 @@
 package org.example;
 
-public class PlainGameOfLifeSimulator {
+public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
+    @Override
     public void doStep(GameOfLifeBoard golb) {
         boolean [][] board = golb.getBoard();
         int boardWidth = board.length;
@@ -40,5 +41,4 @@ public class PlainGameOfLifeSimulator {
         }
         golb.setBoard(tempBoard);
     }
-
 }
