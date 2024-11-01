@@ -1,27 +1,35 @@
 package org.example;
 
+import java.util.ArrayList;
 import java.util.Random;
 
 public class GameOfLifeBoard {
 
     private final GameOfLifeSimulator gols;
-    private boolean[][] board;
+    private GameOfLifeCell[][] board;
+    private ArrayList<GameOfLifeColumn> columns = new ArrayList<>();
+    private ArrayList<GameOfLifeRow> rows = new ArrayList<>();
 
     public GameOfLifeBoard(int width, int height, GameOfLifeSimulator gols) {
         this.gols = gols;
         Random rand = new Random();
-        this.board = new boolean[width][height];
+        this.board = new GameOfLifeCell[width][height];
         for (int i = 0; i < height; i++) {
+            rows.add(new GameOfLifeRow(i,this));
             for (int j = 0; j < width; j++) {
-                board[j][i] = rand.nextBoolean();
+                if (i == 0) {
+                    columns.add(new GameOfLifeColumn(j,this));
+                }
+                GameOfLifeCell cell = new GameOfLifeCell(rand.nextBoolean(),this,rows.get(i),columns.get(j));
+                board[i][j] = cell;
             }
         }
     }
 
-    public boolean[][] getBoard() {
+    public GameOfLifeCell[][] getBoard() {
         int widthBoard = board.length;
         int heightBoard = board[0].length;
-        boolean [][] tempBoard = new boolean[widthBoard][heightBoard];
+        GameOfLifeCell [][] tempBoard = new GameOfLifeCell[widthBoard][heightBoard];
         for (int i = 0; i < heightBoard; i++) {
             for (int j = 0; j < widthBoard; j++) {
                 tempBoard[i][j] = board[i][j];
@@ -30,19 +38,24 @@ public class GameOfLifeBoard {
         return tempBoard;
     }
 
-    public void setBoard(boolean[][] board) {
+    public void setBoard(GameOfLifeCell[][] board) {
         this.board = board;
     }
 
     public boolean get(int x, int y) {
-        return board[x][y];
+        return board[x][y].getCellValue();
     }
 
     public void set(int x, int y, boolean value) {
-        board[x][y] = value;
+        board[x][y].updateState(value);
     }
 
     public void doSimulationStep() {
         gols.doStep(this);
+    }
+
+    public GameOfLifeCell getCell(int x, int y) {
+        GameOfLifeCell cell = board[x][y];
+        return cell;
     }
 }
