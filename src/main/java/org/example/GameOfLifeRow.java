@@ -4,29 +4,22 @@ import java.util.ArrayList;
 
 public class GameOfLifeRow {
 
-    private int y;
-    private GameOfLifeBoard golb;
+    private int indexOfRow;
     private ArrayList<GameOfLifeCell> row = new ArrayList<>();
 
-    public GameOfLifeRow(int y, GameOfLifeBoard golb) {
-        this.y = y;
-        this.golb = golb;
+    public GameOfLifeRow(int y) {
+        this.indexOfRow = y;
     }
 
-    public int getY() {
-        return y;
+    public int getIndexOfRow() {
+        return indexOfRow;
     }
 
     public int countAliveCells() {
-//        int widthBoard = golb.getBoard().length;
         int counter = 0;
-//        for (int i = 0; i < widthBoard; i++) {
-//            if (golb.get(i,y)) {
-//                counter++;
-//            }
-//        }
+
         for (GameOfLifeCell cell : row) {
-            if (cell.getCellValue()){
+            if (cell.getCellValue()) {
                 counter++;
             }
         }

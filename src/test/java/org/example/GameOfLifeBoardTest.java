@@ -6,6 +6,10 @@ import org.junit.jupiter.api.Test;
 import java.util.ArrayList;
 
 class GameOfLifeBoardTest {
+    PlainGameOfLifeSimulator gameOfLifeSimulator = new PlainGameOfLifeSimulator();
+    GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(5,5,gameOfLifeSimulator);
+    ArrayList<GameOfLifeColumn> columns = new ArrayList<>();
+    ArrayList<GameOfLifeRow> rows = new ArrayList<>();
 
     @Test
     void GameOfLifeBoardConstructorTest(){
@@ -30,16 +34,11 @@ class GameOfLifeBoardTest {
 
     @Test
     void doSimulationStepTest() {
-        PlainGameOfLifeSimulator sim = new PlainGameOfLifeSimulator();
-        GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(5,5, sim);
-        ArrayList<GameOfLifeColumn> columns = new ArrayList<>();
-        ArrayList<GameOfLifeRow> rows = new ArrayList<>();
-
         for (int i = 0; i < 5; i++){
-            rows.add(new GameOfLifeRow(i, gameOfLifeBoardTest));
+            rows.add(new GameOfLifeRow(i));
             for (int j = 0; j < 5; j++){
                 if (i == 0) {
-                    columns.add(new GameOfLifeColumn(j, gameOfLifeBoardTest));
+                    columns.add(new GameOfLifeColumn(j));
                 }
             }
         }
@@ -72,6 +71,7 @@ class GameOfLifeBoardTest {
                         new GameOfLifeCell(true,gameOfLifeBoardTest,rows.get(4),columns.get(4))},
         };
         gameOfLifeBoardTest.setBoard(testBoard);
+
         gameOfLifeBoardTest.doSimulationStep();
         GameOfLifeCell [][] testBoard2 = gameOfLifeBoardTest.getBoard();
 
@@ -85,31 +85,19 @@ class GameOfLifeBoardTest {
     }
 
     @Test
-    void GetterAndSetterTest(){
-        PlainGameOfLifeSimulator sim = new PlainGameOfLifeSimulator();
-        GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(2,2, sim);
-        ArrayList<GameOfLifeColumn> columns = new ArrayList<>();
-        ArrayList<GameOfLifeRow> rows = new ArrayList<>();
-
-        for (int i = 0; i < 2; i++){
-            rows.add(new GameOfLifeRow(i, gameOfLifeBoardTest));
-            for (int j = 0; j < 2; j++){
-                if (i == 0) {
-                    columns.add(new GameOfLifeColumn(j, gameOfLifeBoardTest));
-                }
-            }
-        }
-
-        GameOfLifeCell [][] testBoard = {
-                {new GameOfLifeCell(false,gameOfLifeBoardTest,rows.get(0),columns.get(0)),
-                        new GameOfLifeCell(false,gameOfLifeBoardTest,rows.get(0),columns.get(1))},
-                {new GameOfLifeCell(false,gameOfLifeBoardTest,rows.get(1),columns.get(0)),
-                        new GameOfLifeCell(false,gameOfLifeBoardTest,rows.get(1),columns.get(1))},
-        };
-        gameOfLifeBoardTest.setBoard(testBoard);
-        gameOfLifeBoardTest.get(0,0);
-        Assertions.assertFalse(gameOfLifeBoardTest.get(0,0));
+    void getterAndSetterTest(){
         gameOfLifeBoardTest.set(0,0,true);
         Assertions.assertTrue(gameOfLifeBoardTest.get(0,0));
+        gameOfLifeBoardTest.set(0,0,false);
+        Assertions.assertFalse(gameOfLifeBoardTest.get(0,0));
+    }
+
+    @Test
+    void getRowAndColumnTest(){
+        GameOfLifeColumn column = gameOfLifeBoardTest.getColumn(0);
+        Assertions.assertEquals(column.getIndexOfColumn(),0);
+
+        GameOfLifeRow row = gameOfLifeBoardTest.getRow(1);
+        Assertions.assertEquals(row.getIndexOfRow(),1);
     }
 }

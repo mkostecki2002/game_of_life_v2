@@ -15,13 +15,13 @@ public class GameOfLifeBoard {
         Random rand = new Random();
         this.board = new GameOfLifeCell[width][height];
         for (int i = 0; i < height; i++) {
-            rows.add(new GameOfLifeRow(i,this));
+            rows.add(new GameOfLifeRow(i));
             for (int j = 0; j < width; j++) {
                 if (i == 0) {
-                    columns.add(new GameOfLifeColumn(j,this));
+                    columns.add(new GameOfLifeColumn(j));
                 }
                 GameOfLifeCell cell = new GameOfLifeCell(rand.nextBoolean(),this,rows.get(i),columns.get(j));
-                board[i][j] = cell;
+                board[j][i] = cell;
             }
         }
     }
@@ -57,5 +57,13 @@ public class GameOfLifeBoard {
     public GameOfLifeCell getCell(int x, int y) {
         GameOfLifeCell cell = board[x][y];
         return cell;
+    }
+
+    public GameOfLifeRow getRow(int y) {
+        return rows.get(y);
+    }
+
+    public GameOfLifeColumn getColumn(int x) {
+        return columns.get(x);
     }
 }

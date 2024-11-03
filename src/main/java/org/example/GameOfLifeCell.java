@@ -1,7 +1,5 @@
 package org.example;
 
-import java.util.ArrayList;
-
 public class GameOfLifeCell {
 
     private boolean value;
@@ -26,19 +24,17 @@ public class GameOfLifeCell {
 
         int countAlive = 0;
         boolean result = false;
-//        int widthBoard = board.getBoard().length;
-//        int heightBoard = board.getBoard()[0].length;
         int widthBoard = row.getRow().size();
         int heightBoard = column.getColumn().size();
-        int x = column.getX();
-        int y = row.getY();
+        int x = column.getIndexOfColumn();
+        int y = row.getIndexOfRow();
 
-        for (int i=-1; i<2; i++) {
-            for (int j=-1; j<2; j++) {
+        for (int i = -1; i < 2; i++) {
+            for (int j = -1; j < 2; j++) {
                 if (i == 0 && j == 0) {
                     continue;
                 }
-                if (board.get((x+i+widthBoard) % widthBoard,((y+j+heightBoard) % heightBoard))){
+                if (board.get((x + i + widthBoard) % widthBoard,((y + j + heightBoard) % heightBoard))) {
                     countAlive++;
                 }
             }

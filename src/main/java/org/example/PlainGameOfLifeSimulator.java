@@ -9,13 +9,13 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
 
         boolean [][] predictBoard = new boolean[widthBoard][heightBoard];
 
-        for (int i=0; i < widthBoard; i++) {
-            for (int j=0; j < heightBoard; j++) {
+        for (int i = 0; i < widthBoard; i++) {
+            for (int j = 0; j < heightBoard; j++) {
                 predictBoard[i][j] = golb.getCell(i,j).nextState();
             }
         }
-        for (int i=0; i < widthBoard; i++) {
-            for (int j=0; j < heightBoard; j++) {
+        for (int i = 0; i < widthBoard; i++) {
+            for (int j = 0; j < heightBoard; j++) {
                 golb.getCell(i,j).updateState(predictBoard[i][j]);
             }
         }
