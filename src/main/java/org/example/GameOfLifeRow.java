@@ -1,18 +1,12 @@
 package org.example;
 
-import java.util.ArrayList;
+import java.util.List;
 
 public class GameOfLifeRow {
+    private List<GameOfLifeCell> row;
 
-    private int indexOfRow;
-    private ArrayList<GameOfLifeCell> row = new ArrayList<>();
-
-    public GameOfLifeRow(int y) {
-        this.indexOfRow = y;
-    }
-
-    public int getIndexOfRow() {
-        return indexOfRow;
+    public GameOfLifeRow(List<GameOfLifeCell> row) {
+        this.row = row;
     }
 
     public int countAliveCells() {
@@ -27,14 +21,6 @@ public class GameOfLifeRow {
     }
 
     public int countDeadCells() {
-        return row.size() - countAliveCells();
-    }
-
-    public ArrayList<GameOfLifeCell> getRow() {
-        return row;
-    }
-
-    public void add(GameOfLifeCell cell) {
-        row.add(cell);
+        return row.size() - this.countAliveCells();
     }
 }

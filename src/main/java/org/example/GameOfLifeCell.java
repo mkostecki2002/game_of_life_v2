@@ -1,50 +1,43 @@
 package org.example;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class GameOfLifeCell {
 
     private boolean value;
-    private GameOfLifeBoard board;
-    private GameOfLifeColumn column;
-    private GameOfLifeRow row;
+    private List<GameOfLifeCell> neighbors = new ArrayList<>();
 
-    public GameOfLifeCell(boolean value, GameOfLifeBoard board, GameOfLifeRow row, GameOfLifeColumn column) {
+    public GameOfLifeCell(boolean value) {
         this.value = value;
-        this.board = board;
-        this.row = row;
-        row.add(this);
-        this.column = column;
-        column.add(this);
     }
 
     public boolean getCellValue() {
         return value;
     }
 
+    public List<GameOfLifeCell> getNeighbors() {
+        return neighbors;
+    }
+
+    public void setNeighbors(List<GameOfLifeCell> neighbors) {
+        this.neighbors = neighbors;
+    }
+
     public boolean nextState() {
 
         int countAlive = 0;
         boolean result = false;
-        int widthBoard = row.getRow().size();
-        int heightBoard = column.getColumn().size();
-        int x = column.getIndexOfColumn();
-        int y = row.getIndexOfRow();
 
-        for (int i = -1; i < 2; i++) {
-            for (int j = -1; j < 2; j++) {
-                if (i == 0 && j == 0) {
-                    continue;
-                }
-                if (board.get((x + i + widthBoard) % widthBoard,((y + j + heightBoard) % heightBoard))) {
-                    countAlive++;
-                }
+        for (GameOfLifeCell neighbor : neighbors) {
+            if (neighbor.getCellValue()) {
+                countAlive++;
             }
         }
+
         if (value) {
             if (countAlive == 2 || countAlive == 3) {
                result = true;
-            }
-            if (countAlive < 2 || countAlive > 3) {
-                result = false;
             }
         } else {
             if (countAlive == 3) {
@@ -57,5 +50,4 @@ public class GameOfLifeCell {
     public void updateState(boolean newState) {
         value = newState;
     }
-
 }
