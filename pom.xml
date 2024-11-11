@@ -20,6 +20,12 @@
         </developer>
     </developers>
     <description>Projekt grupy laboratoryjnej LCH_PN_1400_4</description>
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
 
     <properties>
         <java.version>23</java.version>
