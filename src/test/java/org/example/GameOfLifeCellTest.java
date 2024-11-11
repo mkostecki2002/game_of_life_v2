@@ -3,6 +3,10 @@ package org.example;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+
 class GameOfLifeCellTest {
 
     PlainGameOfLifeSimulator gameOfLifeSimulator = new PlainGameOfLifeSimulator();
@@ -11,15 +15,19 @@ class GameOfLifeCellTest {
     @Test
     void getterTestGameOfLifeCell() {
 
-        GameOfLifeCell [][] testBoard = {
-                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)},
-                {new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)},
-                {new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)},
-        };
+        List<List<GameOfLifeCell>> testBoard = new ArrayList<>(
+                Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false))
+                )
+        );
+
         gameOfLifeBoardTest.setBoard(testBoard);
 
         GameOfLifeCell cell = gameOfLifeBoardTest.getCell(0,0);
         cell.updateState(true);
+
         //Size of cell neighbors should be 8
         Assertions.assertEquals(8, cell.getNeighbors().size());
         Assertions.assertTrue(cell.getCellValue());

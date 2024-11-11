@@ -4,9 +4,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class GameOfLifeColumnTest {
 
@@ -16,11 +15,13 @@ class GameOfLifeColumnTest {
     @Test
     void countAliveCellsandDeadCells() {
 
-        GameOfLifeCell [][] testBoard = {
-                {new GameOfLifeCell(false), new GameOfLifeCell(false)},
-                {new GameOfLifeCell(false), new GameOfLifeCell(false)},
-                {new GameOfLifeCell(true), new GameOfLifeCell(false)}
-        };
+        List<List<GameOfLifeCell>> testBoard = new ArrayList<>(
+                Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false))
+                )
+        );
 
         gameOfLifeBoardTest.setBoard(testBoard);
 

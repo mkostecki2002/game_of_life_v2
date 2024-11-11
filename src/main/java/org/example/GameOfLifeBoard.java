@@ -4,20 +4,22 @@ import java.util.*;
 
 public class GameOfLifeBoard {
     private final GameOfLifeSimulator gols;
-    //Lista w liscie oraz metoda unmodifiableList dla Collections
-    private GameOfLifeCell[][] board;
-    //private List<List<GameOfLifeCell>> board;
+    private List<List<GameOfLifeCell>> board;
 
     public GameOfLifeBoard(int width, int height, GameOfLifeSimulator gols) {
         this.gols = gols;
         Random rand = new Random();
-        this.board = new GameOfLifeCell[height][width];
+        this.board = new ArrayList<>();
 
         for (int i = 0; i < height; i++) {
+            GameOfLifeCell [] row = new GameOfLifeCell[width];
+
             for (int j = 0; j < width; j++) {
-                board[i][j] = new GameOfLifeCell(rand.nextBoolean());
+                row[j] = (new GameOfLifeCell(rand.nextBoolean()));
             }
+            board.add(Arrays.asList(row));
         }
+        board = Collections.unmodifiableList(board);
         this.initializeNeighbors(width, height);
     }
 
@@ -28,39 +30,43 @@ public class GameOfLifeBoard {
                 for (int k = -1; k < 2; k++) {
                     int tempRow = (i + k + height) % height;
                     if (i != tempRow) {
-                        neighbors.add(board[tempRow][j]);
+                        neighbors.add(board.get(tempRow).get(j));
                     }
-                    neighbors.add(board[tempRow][(j + 1 + width) % width]);
-                    neighbors.add(board[tempRow][(j - 1 + width) % width]);
+                    neighbors.add(board.get(tempRow).get((j + 1 + width) % width));
+                    neighbors.add(board.get(tempRow).get((j - 1 + width) % width));
                 }
-                board[i][j].setNeighbors(neighbors);
+                board.get(i).get(j).setNeighbors(neighbors);
             }
         }
     }
 
-    public GameOfLifeCell[][] getBoard() {
-        int heightBoard = board.length;
-        int widthBoard = board[0].length;
-        GameOfLifeCell [][] tempBoard = new GameOfLifeCell[heightBoard][widthBoard];
+    public List<List<GameOfLifeCell>> getBoard() {
+        int heightBoard = board.size();
+        int widthBoard = board.getFirst().size();
+        List<List<GameOfLifeCell>> tempBoard = new ArrayList<>();
         for (int i = 0; i < heightBoard; i++) {
+            List<GameOfLifeCell> row = new ArrayList<>();
             for (int j = 0; j < widthBoard; j++) {
-                tempBoard[j][i] = board[j][i];
+                row.add(board.get(i).get(j));
             }
+            row = Collections.unmodifiableList(row);
+            tempBoard.add(row);
         }
+        tempBoard = Collections.unmodifiableList(tempBoard);
         return tempBoard;
     }
 
-    public void setBoard(GameOfLifeCell[][] board) {
+    public void setBoard(List<List<GameOfLifeCell>> board) {
         this.board = board;
-        this.initializeNeighbors(board[0].length, board.length);
+        this.initializeNeighbors(board.getFirst().size(), board.size());
     }
 
     public boolean get(int x, int y) {
-        return board[y][x].getCellValue();
+        return board.get(y).get(x).getCellValue();
     }
 
     public void set(int x, int y, boolean value) {
-        board[y][x].updateState(value);
+        board.get(y).get(x).updateState(value);
     }
 
     public void doSimulationStep() {
@@ -68,13 +74,13 @@ public class GameOfLifeBoard {
     }
 
     public GameOfLifeCell getCell(int x, int y) {
-        GameOfLifeCell cell = board[y][x];
+        GameOfLifeCell cell = board.get(y).get(x);
         return cell;
     }
 
     public GameOfLifeRow getRow(int y) {
         List<GameOfLifeCell> rowList = new ArrayList<>();
-        for (int i = 0; i < board[0].length; i++) {
+        for (int i = 0; i < board.getFirst().size(); i++) {
             rowList.add(this.getCell(i,y));
         }
         return new GameOfLifeRow(rowList);
@@ -82,7 +88,7 @@ public class GameOfLifeBoard {
 
     public GameOfLifeColumn getColumn(int x) {
         List<GameOfLifeCell> colList = new ArrayList<>();
-        for (int i = 0; i < board.length; i++) {
+        for (int i = 0; i < board.size(); i++) {
             colList.add(this.getCell(x,i));
         }
         return new GameOfLifeColumn(colList);

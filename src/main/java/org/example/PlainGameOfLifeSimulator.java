@@ -1,14 +1,11 @@
 package org.example;
 
-import java.util.ArrayList;
-import java.util.List;
-
 public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
     @Override
     public void doStep(GameOfLifeBoard golb) {
 
-        int widthBoard = golb.getBoard().length;
-        int heightBoard = golb.getBoard()[0].length;
+        int widthBoard = golb.getBoard().size();
+        int heightBoard = golb.getBoard().getFirst().size();
 
         boolean [][] predictBoard = new boolean[widthBoard][heightBoard];
 

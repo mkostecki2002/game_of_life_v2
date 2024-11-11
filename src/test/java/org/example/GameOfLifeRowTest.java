@@ -1,12 +1,11 @@
 package org.example;
 
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
-
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.Arrays;
+import java.util.List;
 
 class GameOfLifeRowTest {
 
@@ -15,14 +14,13 @@ class GameOfLifeRowTest {
 
     @Test
     void countAliveAndDeadCells() {
-        GameOfLifeCell [][] testBoard = {
-                {new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),},
-                {new GameOfLifeCell(true),
-                        new GameOfLifeCell(true),
-                        new GameOfLifeCell(false)},
-        };
+        List<List<GameOfLifeCell>> testBoard = new ArrayList<>(
+                Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false),new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(true),new GameOfLifeCell(false))
+                )
+        );
+
         gameOfLifeBoardTest.setBoard(testBoard);
 
         GameOfLifeRow rowTest = gameOfLifeBoardTest.getRow(1);

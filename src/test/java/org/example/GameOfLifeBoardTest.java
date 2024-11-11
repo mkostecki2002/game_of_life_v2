@@ -4,12 +4,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 class GameOfLifeBoardTest {
     PlainGameOfLifeSimulator gameOfLifeSimulator = new PlainGameOfLifeSimulator();
     GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(5,5,gameOfLifeSimulator);
-    GameOfLifeBoard gameOfLifeBoardTest1 = new GameOfLifeBoard(4,5,gameOfLifeSimulator);
 
     @Test
     void GameOfLifeBoardConstructorTest(){
@@ -17,14 +17,14 @@ class GameOfLifeBoardTest {
         GameOfLifeBoard golbTest1 = new GameOfLifeBoard(4,4, sim);
         GameOfLifeBoard golbTest2 = new GameOfLifeBoard(4,4, sim);
 
-        GameOfLifeCell [][] golbTest1Board = golbTest1.getBoard();
-        GameOfLifeCell [][] golbTest2Board = golbTest2.getBoard();
+        List<List<GameOfLifeCell>> golbTest1Board = golbTest1.getBoard();
+        List<List<GameOfLifeCell>> golbTest2Board = golbTest2.getBoard();
 
         int counter = 0;
 
         for (int i = 0; i < 4; i++){
             for (int j = 0; j < 4; j++){
-                if (golbTest1Board[i][j].getCellValue() != golbTest2Board[i][j].getCellValue()){
+                if (golbTest1Board.get(i).get(j).getCellValue() != golbTest2Board.get(i).get(j).getCellValue()){
                     counter++;
                 }
             }
@@ -42,46 +42,27 @@ class GameOfLifeBoardTest {
      */
     @Test
     void doSimulationStepTest() {
-        GameOfLifeCell [][] testBoard = {
-                {new GameOfLifeCell(true),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(true)},
-                {new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(true),
-                        new GameOfLifeCell(true)},
-                {new GameOfLifeCell(true),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(true),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false)},
-                {new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(true)},
-                {new GameOfLifeCell(true),
-                        new GameOfLifeCell(true),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(false),
-                        new GameOfLifeCell(true)},
-        };
+        List<List<GameOfLifeCell>> testBoard =
+                new ArrayList<>(Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(true)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true))
+                ));
 
         gameOfLifeBoardTest.setBoard(testBoard);
 
         gameOfLifeBoardTest.doSimulationStep();
-        GameOfLifeCell [][] testBoard2 = gameOfLifeBoardTest.getBoard();
+        List<List<GameOfLifeCell>> testBoard2 = gameOfLifeBoardTest.getBoard();
 
-        Assertions.assertTrue(testBoard2[2][0].getCellValue());
-        Assertions.assertTrue(testBoard2[1][1].getCellValue());
+        Assertions.assertTrue(testBoard2.get(2).get(0).getCellValue());
+        Assertions.assertTrue(testBoard2.get(1).get(1).getCellValue());
 
-        Assertions.assertFalse(testBoard2[4][4].getCellValue());
-        Assertions.assertFalse(testBoard2[2][2].getCellValue());
+        Assertions.assertFalse(testBoard2.get(4).get(4).getCellValue());
+        Assertions.assertFalse(testBoard2.get(2).get(2).getCellValue());
 
-        Assertions.assertFalse(testBoard2[2][1].getCellValue());
+        Assertions.assertFalse(testBoard2.get(2).get(1).getCellValue());
     }
 
     @Test
