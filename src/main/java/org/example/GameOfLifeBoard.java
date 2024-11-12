@@ -15,7 +15,7 @@ public class GameOfLifeBoard {
             GameOfLifeCell [] row = new GameOfLifeCell[width];
 
             for (int j = 0; j < width; j++) {
-                row[j] = (new GameOfLifeCell(rand.nextBoolean()));
+                row[j] = new GameOfLifeCell(rand.nextBoolean());
             }
             board.add(Arrays.asList(row));
         }
