@@ -1,7 +1,11 @@
 package org.example;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
+
 import java.util.ArrayList;
 import java.util.List;
+
 
 public class GameOfLifeCell {
 
@@ -49,5 +53,16 @@ public class GameOfLifeCell {
 
     public void updateState(boolean newState) {
         value = newState;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        return new EqualsBuilder().append(value, ((GameOfLifeCell) obj).value).isEquals();
+    }
+
+    public String toString() {
+        return "GameOfLifeCell [value=" + getCellValue() + ", neighbors=" + getNeighbors() + "]";
     }
 }

@@ -32,4 +32,37 @@ class GameOfLifeCellTest {
         Assertions.assertEquals(8, cell.getNeighbors().size());
         Assertions.assertTrue(cell.getCellValue());
     }
+
+    @Test
+    void equalHashCodeTestGameOfLifeCell() {
+
+        List<List<GameOfLifeCell>> testBoard1 = new ArrayList<>(
+                Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false))
+                )
+        );
+
+
+
+        List<List<GameOfLifeCell>> testBoard2 = new ArrayList<>(
+                Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false))
+                )
+        );
+
+        List<List<GameOfLifeCell>> testBoard3 = new ArrayList<>(
+                Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(false))
+                )
+        );
+
+        Assertions.assertTrue(testBoard1.equals(testBoard2));
+        Assertions.assertFalse(testBoard1.equals(testBoard3));
+    }
 }
