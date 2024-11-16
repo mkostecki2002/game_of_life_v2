@@ -23,4 +23,6 @@ public class GameOfLifeRow {
     public int countDeadCells() {
         return row.size() - this.countAliveCells();
     }
+
+    public String toString() { return "GameOfLifeRow [alive cells=" + countAliveCells() + ", dead cells=" + countDeadCells() + "]"; }
 }

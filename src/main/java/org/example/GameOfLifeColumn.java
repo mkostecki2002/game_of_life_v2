@@ -23,4 +23,7 @@ public class GameOfLifeColumn {
     public int countDeadCells() {
         return column.size() - countAliveCells();
     }
+
+    public String toString() { return "GameOfLifeColumn [alive cells=" + countAliveCells() + ", dead cells=" + countDeadCells() + "]"; }
+
 }
