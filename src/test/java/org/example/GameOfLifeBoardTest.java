@@ -73,4 +73,36 @@ class GameOfLifeBoardTest {
         Assertions.assertFalse(gameOfLifeBoardTest.get(0,0));
     }
 
+    @Test
+    void equalsAndHashCodeAndToStringTest(){
+        List<List<GameOfLifeCell>> testBoard1 =
+                new ArrayList<>(Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false))
+                ));
+        List<List<GameOfLifeCell>> testBoard2 =
+                new ArrayList<>(Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false))
+                ));
+
+        List<List<GameOfLifeCell>> testBoard3 =
+                new ArrayList<>(Arrays.asList(
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false)),
+                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false))
+                ));
+        GameOfLifeBoard golb1 = new GameOfLifeBoard(2,2,gameOfLifeSimulator);
+        GameOfLifeBoard golb2 = new GameOfLifeBoard(2,2,gameOfLifeSimulator);
+        golb1.setBoard(testBoard1);
+        golb2.setBoard(testBoard2);
+        Assertions.assertEquals(golb1, golb2);
+        golb1.setBoard(testBoard3);
+        Assertions.assertNotEquals(golb2, golb1);
+
+        String resultToString = "GameOfLifeBoard [board=[GameOfLifeCell [value=false],GameOfLifeCell [value=false]]," +
+                "[GameOfLifeCell [value=false],GameOfLifeCell [value=false]]]";
+        Assertions.assertEquals(golb1.toString(), resultToString);
+       }
+
+
 }

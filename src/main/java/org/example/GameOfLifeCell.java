@@ -62,7 +62,8 @@ public class GameOfLifeCell {
         return new EqualsBuilder().append(value, ((GameOfLifeCell) obj).value).isEquals();
     }
 
+    @Override
     public String toString() {
-        return "GameOfLifeCell [value=" + getCellValue() + ", neighbors=" + getNeighbors() + "]";
+        return "GameOfLifeCell [value=" + value + "]";
     }
 }
