@@ -1,5 +1,7 @@
 package org.example;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+
 import java.util.List;
 
 public class GameOfLifeColumn {
@@ -22,6 +24,13 @@ public class GameOfLifeColumn {
 
     public int countDeadCells() {
         return column.size() - countAliveCells();
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        else if (obj == null || getClass() != obj.getClass()) return false;
+        return new EqualsBuilder().append(column, ((GameOfLifeColumn) obj).column).isEquals();
     }
 
     public String toString() { return "GameOfLifeColumn [alive cells=" + countAliveCells() + ", dead cells=" + countDeadCells() + "]"; }

@@ -1,5 +1,7 @@
 package org.example;
 
+import org.apache.commons.lang3.builder.EqualsBuilder;
+
 import java.util.*;
 
 public class GameOfLifeBoard {
@@ -92,5 +94,35 @@ public class GameOfLifeBoard {
             colList.add(this.getCell(x,i));
         }
         return new GameOfLifeColumn(colList);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) return true;
+        if (obj == null || getClass() != obj.getClass()) return false;
+        return new EqualsBuilder().append(board, ((GameOfLifeBoard) obj).board).isEquals();
+    }
+
+    @Override
+    public String toString() {
+        StringBuilder cells = new StringBuilder();
+        int height = board.size();
+        int width = board.getFirst().size();
+        for (int i = 0; i < height; i++) {
+            cells.append("[");
+            for (int j = 0; j < width; j++) {
+                cells.append(board.get(j).get(i).toString());
+                if (j == width - 1) {
+                    if (i == height - 1) {
+                        cells.append("]");
+                    } else {
+                        cells.append("],");
+                    }
+                } else {
+                    cells.append(",");
+                }
+            }
+        }
+        return "GameOfLifeBoard [board=" + cells + "]";
     }
 }
