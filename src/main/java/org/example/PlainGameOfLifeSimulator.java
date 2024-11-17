@@ -21,12 +21,4 @@ public class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
             }
         }
     }
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;
-        else if (obj == null || getClass() != obj.getClass()) return false;
-        //Tu chyba trzeba wyjątek rzucić
-        return false;
-    }
 }
