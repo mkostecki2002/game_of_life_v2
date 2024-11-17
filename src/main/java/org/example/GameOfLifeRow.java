@@ -29,8 +29,12 @@ public class GameOfLifeRow {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true;
-        if (obj == null || getClass() != obj.getClass()) return false;
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || getClass() != obj.getClass()) {
+            return false;
+        }
         return new EqualsBuilder().append(row,((GameOfLifeRow) obj).row).isEquals();
     }
 
@@ -40,5 +44,7 @@ public class GameOfLifeRow {
     }
 
     @Override
-    public String toString() { return "GameOfLifeRow [alive cells=" + countAliveCells() + ", dead cells=" + countDeadCells() + "]"; }
+    public String toString() {
+        return "GameOfLifeRow [alive cells=" + countAliveCells() + ", dead cells=" + countDeadCells() + "]";
+    }
 }
