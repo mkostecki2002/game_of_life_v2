@@ -1,6 +1,7 @@
 package org.example;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
@@ -33,5 +34,11 @@ public class GameOfLifeRow {
         return new EqualsBuilder().append(row,((GameOfLifeRow) obj).row).isEquals();
     }
 
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17, 37).append(row).toHashCode();
+    }
+
+    @Override
     public String toString() { return "GameOfLifeRow [alive cells=" + countAliveCells() + ", dead cells=" + countDeadCells() + "]"; }
 }
