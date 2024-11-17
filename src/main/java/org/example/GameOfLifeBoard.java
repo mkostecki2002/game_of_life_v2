@@ -1,6 +1,7 @@
 package org.example;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
+import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.*;
 
@@ -59,8 +60,10 @@ public class GameOfLifeBoard {
     }
 
     public void setBoard(List<List<GameOfLifeCell>> board) {
-        this.board = board;
-        this.initializeNeighbors(board.getFirst().size(), board.size());
+        if (board != null) {
+            this.board = board;
+            this.initializeNeighbors(board.getFirst().size(), board.size());
+        }
     }
 
     public boolean get(int x, int y) {
@@ -101,6 +104,13 @@ public class GameOfLifeBoard {
         if (this == obj) return true;
         if (obj == null || getClass() != obj.getClass()) return false;
         return new EqualsBuilder().append(board, ((GameOfLifeBoard) obj).board).isEquals();
+    }
+
+    @Override
+    public int hashCode() {
+        return new HashCodeBuilder(17,37)
+                .append(board.hashCode())
+                .toHashCode();
     }
 
     @Override

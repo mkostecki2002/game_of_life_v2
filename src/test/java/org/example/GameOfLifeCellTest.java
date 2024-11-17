@@ -62,7 +62,20 @@ class GameOfLifeCellTest {
                 )
         );
 
-        Assertions.assertTrue(testBoard1.equals(testBoard2));
-        Assertions.assertFalse(testBoard1.equals(testBoard3));
+        Assertions.assertEquals(testBoard1, testBoard2);
+        Assertions.assertNotEquals(testBoard1, testBoard3);
+
+        GameOfLifeCell cellFalse = testBoard1.getFirst().getFirst();
+        GameOfLifeCell cellTrue = testBoard1.get(1).getFirst();
+
+        //Same object equals
+        Assertions.assertEquals(cellTrue,testBoard1.get(1).getFirst());
+
+        //Same values equals
+        Assertions.assertEquals(cellFalse,testBoard1.get(0).get(1));
+
+        //Null object or object from different class not equals
+        Assertions.assertNotEquals(cellFalse, null);
+        Assertions.assertNotEquals(cellFalse, new Object());
     }
 }

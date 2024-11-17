@@ -63,6 +63,11 @@ public class GameOfLifeCell {
     }
 
     @Override
+    public int hashCode() {
+        return new HashCodeBuilder().append(value).toHashCode();
+    }
+
+    @Override
     public String toString() {
         return "GameOfLifeCell [value=" + value + "]";
     }

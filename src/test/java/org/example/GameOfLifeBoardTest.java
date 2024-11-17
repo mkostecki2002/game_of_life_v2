@@ -53,6 +53,9 @@ class GameOfLifeBoardTest {
 
         gameOfLifeBoardTest.setBoard(testBoard);
 
+        //It shouldn't change anything
+        gameOfLifeBoardTest.setBoard(null);
+
         gameOfLifeBoardTest.doSimulationStep();
         List<List<GameOfLifeCell>> testBoard2 = gameOfLifeBoardTest.getBoard();
 
@@ -95,14 +98,28 @@ class GameOfLifeBoardTest {
         GameOfLifeBoard golb2 = new GameOfLifeBoard(2,2,gameOfLifeSimulator);
         golb1.setBoard(testBoard1);
         golb2.setBoard(testBoard2);
+
+        //Equals same values
         Assertions.assertEquals(golb1, golb2);
+
+        //Equals itself
+        Assertions.assertEquals(golb1, golb1);
+
         golb1.setBoard(testBoard3);
         Assertions.assertNotEquals(golb2, golb1);
+
+        //Object is null
+        Assertions.assertNotEquals(golb2, null);
+
+        //Object has different class
+        Assertions.assertNotEquals(golb2, new Object());
 
         String resultToString = "GameOfLifeBoard [board=[GameOfLifeCell [value=false],GameOfLifeCell [value=false]]," +
                 "[GameOfLifeCell [value=false],GameOfLifeCell [value=false]]]";
         Assertions.assertEquals(golb1.toString(), resultToString);
+
+
+        //HashCode test
+        Assertions.assertNotEquals(golb1.hashCode(), golb2.hashCode());
        }
-
-
 }

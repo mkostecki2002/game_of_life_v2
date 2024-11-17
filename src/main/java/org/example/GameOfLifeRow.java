@@ -3,7 +3,6 @@ package org.example;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 
 import java.util.List;
-import java.util.Objects;
 
 public class GameOfLifeRow {
     private List<GameOfLifeCell> row;
