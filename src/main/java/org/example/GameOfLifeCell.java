@@ -3,11 +3,12 @@ package org.example;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
 
-public class GameOfLifeCell {
+public class GameOfLifeCell implements Serializable {
 
     private boolean value;
     private List<GameOfLifeCell> neighbors = new ArrayList<>();
