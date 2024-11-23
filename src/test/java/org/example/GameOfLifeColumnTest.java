@@ -3,29 +3,21 @@ package org.example;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 class GameOfLifeColumnTest {
+    GameOfLifeBoardDaoFactory daoFactory = new GameOfLifeBoardDaoFactory();
+    FileGameOfLifeBoardDao dao = daoFactory.getFileGameOfLifeBoardDao("src/test/resources/GameOfLifeColumnTest1.dat");
+    GameOfLifeBoard golb = dao.read();
 
-    PlainGameOfLifeSimulator gameOfLifeSimulator = new PlainGameOfLifeSimulator();
-    GameOfLifeBoard gameOfLifeBoardTest = new GameOfLifeBoard(3,3,gameOfLifeSimulator);
-
+    /**
+     * Values of GameOfLifeCell objects of board golb
+     * [false,false,true]
+     * [false,false,true]
+     * [true,true,false]
+     * **/
     @Test
     void countAliveCellsandDeadCells() {
 
-        List<List<GameOfLifeCell>> testBoard = new ArrayList<>(
-                Arrays.asList(
-                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)),
-                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)),
-                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false))
-                )
-        );
-
-        gameOfLifeBoardTest.setBoard(testBoard);
-
-        GameOfLifeColumn colTest = gameOfLifeBoardTest.getColumn(0);
+        GameOfLifeColumn colTest = golb.getColumn(0);
 
         Assertions.assertEquals(colTest.countAliveCells(),1);
         Assertions.assertEquals(colTest.countDeadCells(),2);
@@ -33,20 +25,10 @@ class GameOfLifeColumnTest {
 
     @Test
     void equalsAndHashCodeAndToStringTest() {
-
-        List<List<GameOfLifeCell>> testBoard = new ArrayList<>(
-                Arrays.asList(
-                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)),
-                        Arrays.asList(new GameOfLifeCell(false), new GameOfLifeCell(false), new GameOfLifeCell(true)),
-                        Arrays.asList(new GameOfLifeCell(true), new GameOfLifeCell(true), new GameOfLifeCell(false))
-                )
-        );
-        gameOfLifeBoardTest.setBoard(testBoard);
-
         //colTest1 and colTest2 has same values of GameOfLifeCell objects, colTest3 is different
-        GameOfLifeColumn colTest1 = gameOfLifeBoardTest.getColumn(0);
-        GameOfLifeColumn colTest2 = gameOfLifeBoardTest.getColumn(1);
-        GameOfLifeColumn colTest3 = gameOfLifeBoardTest.getColumn(2);
+        GameOfLifeColumn colTest1 = golb.getColumn(0);
+        GameOfLifeColumn colTest2 = golb.getColumn(1);
+        GameOfLifeColumn colTest3 = golb.getColumn(2);
 
         //Equals tests
         Assertions.assertEquals(colTest1,colTest2);

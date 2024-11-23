@@ -25,7 +25,6 @@ class GameOfLifeBoardTest {
     GameOfLifeBoard golb2 = dao2.read();
     GameOfLifeBoard golb3 = dao3.read();
 
-
     @Test
     void GameOfLifeBoardConstructorTest(){
         List<List<GameOfLifeCell>> golbTest1Board = golb1.getBoard();
