@@ -1,10 +1,12 @@
 package org.example;
 
+import java.io.Serializable;
+
 public interface GameOfLifeSimulator {
     void doStep(GameOfLifeBoard gameOfLifeBoard);
 }
 
-class PlainGameOfLifeSimulator implements GameOfLifeSimulator {
+class PlainGameOfLifeSimulator implements GameOfLifeSimulator, Serializable {
     @Override
     public void doStep(GameOfLifeBoard golb) {
 

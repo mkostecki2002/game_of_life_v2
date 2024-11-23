@@ -3,9 +3,10 @@ package org.example;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.io.Serializable;
 import java.util.*;
 
-public class GameOfLifeBoard {
+public class GameOfLifeBoard implements Serializable {
     private final GameOfLifeSimulator gols;
     private List<List<GameOfLifeCell>> board;
 

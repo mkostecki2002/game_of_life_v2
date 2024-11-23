@@ -2,12 +2,12 @@ package org.example;
 
 import java.io.*;
 
-public interface Dao<T> {
+public interface Dao<T> extends AutoCloseable, Serializable {
     T read();
     void write(T obj);
 }
 
-class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard>, Serializable, AutoCloseable {
+class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
     String fileName;
     public FileGameOfLifeBoardDao(String fileName) {
         this.fileName = fileName;
