@@ -3,6 +3,7 @@ package org.example;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -27,19 +28,29 @@ class GameOfLifeBoardTest {
 
     @Test
     void GameOfLifeBoardConstructorTest(){
-        List<List<GameOfLifeCell>> golbTest1Board = golb1.getBoard();
-        List<List<GameOfLifeCell>> golbTest2Board = golb2.getBoard();
+        List<List<GameOfLifeCell>> testBoard = Arrays.asList(
+                Arrays.asList(new GameOfLifeCell(false),new GameOfLifeCell(false)),
+                Arrays.asList(new GameOfLifeCell(false),new GameOfLifeCell(false)),
+                Arrays.asList(new GameOfLifeCell(false),new GameOfLifeCell(false))
+        );
+        GameOfLifeBoard golb1 = new GameOfLifeBoard(2,3,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb2 = new GameOfLifeBoard(2,3,new PlainGameOfLifeSimulator());
+        golb2.setBoard(testBoard);
+
+        List<List<GameOfLifeCell>> golb1TestBoard = golb1.getBoard();
+        List<List<GameOfLifeCell>> golb2TestBoard = golb2.getBoard();
 
         int counter = 0;
 
-        for (int i = 0; i < 5; i++){
-            for (int j = 0; j < 5; j++){
-                if (golbTest1Board.get(i).get(j).getCellValue() != golbTest2Board.get(i).get(j).getCellValue()){
+        for (int i = 0; i < 3; i++){
+            for (int j = 0; j < 2; j++){
+                if (golb1TestBoard.get(i).get(j).getCellValue() != golb2TestBoard.get(i).get(j).getCellValue()){
                     counter++;
                 }
             }
         }
         Assertions.assertTrue(counter > 0);
+
     }
 
     @Test
