@@ -2,6 +2,7 @@ package org.example;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
+import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -76,4 +77,5 @@ public class GameOfLifeCell implements Serializable {
     public String toString() {
         return "GameOfLifeCell [value=" + value + "]";
     }
+
 }

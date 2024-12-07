@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 
 class GameOfLifeColumnTest {
     GameOfLifeBoardDaoFactory daoFactory = new GameOfLifeBoardDaoFactory();
-    FileGameOfLifeBoardDao dao = daoFactory.getFileGameOfLifeBoardDao("src/test/resources/GameOfLifeColumnTest1.dat");
+    FileGameOfLifeBoardDao dao = daoFactory.getFileGameOfLifeBoardDao("src/test/resources/GameOfLifeRowAndColumnTest1.dat");
     GameOfLifeBoard golb = dao.read();
 
     /**
