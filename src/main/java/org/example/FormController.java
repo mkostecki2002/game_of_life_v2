@@ -4,9 +4,11 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+
 
 public class FormController {
 
@@ -62,8 +64,8 @@ public class FormController {
             Stage stage = Main.getPrimaryStage();
             stage.getScene().setRoot(root);
 
-
             stage.setResizable(true);
+            stage.setMaximized(true);
             stage.setTitle("Game Of Life");
 
             BoardController boardController = loader.getController();
