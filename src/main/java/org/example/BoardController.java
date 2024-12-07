@@ -11,34 +11,16 @@ public class BoardController {
     private int width, height;
 
     @FXML
-    private AnchorPane header;
-
-    @FXML
-    private Pane leftMargin, rightMargin;
-
-    @FXML
     private GridPane boardGrid;
-
-    @FXML
-    public void initialize() {
-        BorderPane root = (BorderPane) boardGrid.getParent();
-        root.sceneProperty().addListener((observable, oldScene, newScene) -> {
-            if (newScene != null) {
-                newScene.widthProperty().addListener((obs, oldWidth, newWidth) -> updateLayout(newWidth.doubleValue(), newScene.getHeight()));
-                newScene.heightProperty().addListener((obs, oldHeight, newHeight) -> updateLayout(newScene.getWidth(), newHeight.doubleValue()));
-            }
-        });
-    }
 
     public void setData(int density, int width, int height) {
         this.density = density;
         this.width = width;
         this.height = height;
 
-        //Tutaj tworze obiekt GameOfLifeBoard z odpowiednimi parametrami i go wyswietlam
         GameOfLifeBoard golb = new GameOfLifeBoard(width,height,density,new PlainGameOfLifeSimulator());
 
-        boardGrid.setHgap(10);
+        boardGrid.setHgap(40);
         boardGrid.setVgap(10);
 
         for (int i = 0; i < height; i++) {
@@ -46,17 +28,21 @@ public class BoardController {
                 Label label;
                 if (golb.get(i,j)) {
                     label = new Label("o");
+                    label.setStyle("-fx-text-fill: green;");
                 } else {
                     label = new Label("x");
+                    label.setStyle("-fx-text-fill: blue;");
+                }
+                if (width > 16) {
+                    label.setStyle(label.getStyle() + "-fx-font-size: 15px;");
+                } else if (width > 13) {
+                    label.setStyle(label.getStyle() + "-fx-font-size: 20px;");
+                } else {
+                    label.setStyle(label.getStyle() + "-fx-font-size: 30px;");
                 }
                 boardGrid.add(label, i, j);
             }
         }
     }
 
-    public void updateLayout(double width, double height) {
-        header.setPrefHeight(height * 0.1);
-        leftMargin.setPrefWidth(width * 0.3);
-        rightMargin.setPrefWidth(width * 0.3);
-    }
 }
