@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.Slider?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.text.Font?>
+
+<GridPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.FormController">
+  <columnConstraints>
+    <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="400.0" />
+  </columnConstraints>
+  <rowConstraints>
+    <RowConstraints maxHeight="170.0" minHeight="10.0" prefHeight="38.0" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="130.5" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="130.5" vgrow="SOMETIMES" />
+    <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="110.0" vgrow="SOMETIMES" />
+      <RowConstraints maxHeight="1.7976931348623157E308" minHeight="10.0" prefHeight="60.5" vgrow="SOMETIMES" />
+  </rowConstraints>
+   <children>
+      <AnchorPane prefHeight="143.0" prefWidth="400.0" style="-fx-background-color: black;" GridPane.rowIndex="1">
+         <children>
+            <Label alignment="CENTER" layoutX="134.0" layoutY="37.0" text="Board width" textFill="#26a300">
+               <font>
+                  <Font name="Consolas" size="24.0" />
+               </font>
+            </Label>
+            <Slider fx:id="boardWidthSlider" blockIncrement="1.0" layoutX="66.0" layoutY="84.0" majorTickUnit="16.0" max="20.0" min="4.0" minorTickCount="1" prefHeight="33.0" prefWidth="269.0" showTickLabels="true" styleClass="#mySlider .track .tick-mark" value="4.0" />
+            <Label fx:id="valueOfBoardWidth" alignment="CENTER" contentDisplay="CENTER" layoutX="194.0" layoutY="109.0" prefHeight="17.0" prefWidth="13.0" text="4" textFill="#3232ff" />
+         </children>
+      </AnchorPane>
+      <AnchorPane prefHeight="105.0" prefWidth="390.0" style="-fx-background-color: black;" GridPane.rowIndex="3">
+         <children>
+            <Label alignment="CENTER" layoutX="117.0" layoutY="14.0" text="Board density" textFill="#26a300">
+               <font>
+                  <Font name="Consolas" size="24.0" />
+               </font>
+            </Label>
+            <RadioButton fx:id="LOW" layoutX="66.0" layoutY="55.0" mnemonicParsing="false" text="low (10%)" textFill="#3232ff">
+               <toggleGroup>
+                  <ToggleGroup fx:id="densityOfBoard" />
+               </toggleGroup>
+            </RadioButton>
+            <RadioButton fx:id="MEDIUM" layoutX="154.0" layoutY="55.0" mnemonicParsing="false" selected="true" text="medium (30%)" textFill="#3232ff" toggleGroup="$densityOfBoard" />
+            <RadioButton fx:id="HIGH" layoutX="264.0" layoutY="55.0" mnemonicParsing="false" text="high (50%)" textFill="#3232ff" toggleGroup="$densityOfBoard" />
+         </children>
+      </AnchorPane>
+      <AnchorPane prefHeight="77.0" prefWidth="400.0" style="-fx-background-color: black;" GridPane.rowIndex="4">
+         <children>
+            <Button layoutX="150.0" layoutY="5.0" mnemonicParsing="false" onAction="#start" style="-fx-background-color: #26a300;" text="START" textFill="#3232ff">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Button>
+         </children>
+      </AnchorPane>
+      <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: black;">
+         <children>
+            <Label alignment="CENTER" layoutX="42.0" layoutY="3.0" text="GAME of LIFE" textAlignment="CENTER" textFill="#26a300">
+               <font>
+                  <Font name="Consolas" size="48.0" />
+               </font>
+            </Label>
+         </children>
+      </AnchorPane>
+      <AnchorPane prefHeight="143.0" prefWidth="400.0" style="-fx-background-color: black;" GridPane.rowIndex="2">
+         <children>
+            <Label alignment="CENTER" layoutX="128.0" layoutY="37.0" text="Board height" textFill="#26a300">
+               <font>
+                  <Font name="Consolas" size="24.0" />
+               </font>
+            </Label>
+            <Slider fx:id="boardHeightSlider" blockIncrement="1.0" layoutX="66.0" layoutY="84.0" majorTickUnit="16.0" max="20.0" min="4.0" minorTickCount="1" prefHeight="33.0" prefWidth="269.0" showTickLabels="true" styleClass="#mySlider .track .tick-mark" value="4.0" />
+            <Label fx:id="valueOfBoardHeight" alignment="CENTER" contentDisplay="CENTER" layoutX="194.0" layoutY="109.0" prefHeight="17.0" prefWidth="13.0" text="4" textFill="#3232ff" />
+         </children>
+      </AnchorPane>
+   </children>
+</GridPane>

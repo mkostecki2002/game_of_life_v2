@@ -5,7 +5,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
-public class GameOfLifeColumn {
+public class GameOfLifeColumn{
     private List<GameOfLifeCell> column;
 
     public GameOfLifeColumn(List<GameOfLifeCell> column) {
@@ -21,6 +21,10 @@ public class GameOfLifeColumn {
             }
         }
         return counter;
+    }
+
+    public List<GameOfLifeCell> getColumn() {
+        return column;
     }
 
     public int countDeadCells() {

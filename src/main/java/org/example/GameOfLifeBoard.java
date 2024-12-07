@@ -5,24 +5,49 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.io.Serializable;
 import java.util.*;
+import java.lang.Math;
 
 public class GameOfLifeBoard implements Serializable {
     private final GameOfLifeSimulator gols;
     private List<List<GameOfLifeCell>> board;
 
-    public GameOfLifeBoard(int width, int height, GameOfLifeSimulator gols) {
+    public GameOfLifeBoard(int width, int height, int density, GameOfLifeSimulator gols) {
         this.gols = gols;
-        Random rand = new Random();
         this.board = new ArrayList<>();
 
+        int counter = 0;
+        double densityValue = density * 0.01;
         for (int i = 0; i < height; i++) {
             GameOfLifeCell [] row = new GameOfLifeCell[width];
 
             for (int j = 0; j < width; j++) {
-                row[j] = new GameOfLifeCell(rand.nextBoolean());
+                if ((Math.abs(counter - (densityValue * height * width)))
+                        > ((Math.abs(++counter - (densityValue * height * width))))) {
+                    row[j] = new GameOfLifeCell(true);
+                } else {
+                    row[j] = new GameOfLifeCell(false);
+                }
             }
             board.add(Arrays.asList(row));
         }
+
+        List<List<GameOfLifeCell>> listOfColumns = new ArrayList<>();
+        for (int x = 0; x < width; x++) {
+            GameOfLifeColumn column = getColumn(x);
+            List<GameOfLifeCell> col = column.getColumn();
+            Collections.shuffle(col);
+            listOfColumns.add(col);
+        }
+
+        List<List<GameOfLifeCell>> listOfRows = new ArrayList<>();
+        for (int y = 0; y < height; y++) {
+            List<GameOfLifeCell> row = new ArrayList<>();
+            for (int x = 0; x < width; x++) {
+                row.add(listOfColumns.get(x).get(y));
+            }
+            listOfRows.add(row);
+        }
+        board = listOfRows;
         board = Collections.unmodifiableList(board);
         this.initializeNeighbors(width, height);
     }

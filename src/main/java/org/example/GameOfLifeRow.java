@@ -5,7 +5,7 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.util.List;
 
-public class GameOfLifeRow {
+public class GameOfLifeRow{
     private List<GameOfLifeCell> row;
 
     public GameOfLifeRow(List<GameOfLifeCell> row) {
