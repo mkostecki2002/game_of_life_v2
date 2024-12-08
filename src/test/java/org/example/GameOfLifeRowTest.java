@@ -49,7 +49,7 @@ class GameOfLifeRowTest {
     }
 
     @Test
-    void cloneTest() {
+    void cloneTest() throws CloneNotSupportedException {
         GameOfLifeRow original = golb.getRow(1);
         GameOfLifeRow cloned = original.clone();
 

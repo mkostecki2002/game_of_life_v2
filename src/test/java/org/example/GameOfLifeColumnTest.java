@@ -49,7 +49,7 @@ class GameOfLifeColumnTest {
     }
 
     @Test
-    void cloneTest() {
+    void cloneTest() throws CloneNotSupportedException {
         GameOfLifeColumn original = golb.getColumn(0);
         GameOfLifeColumn cloned = original.clone();
 

@@ -108,4 +108,56 @@ class GameOfLifeBoardTest {
         //HashCode test
         Assertions.assertNotEquals(golb1.hashCode(), golb2.hashCode());
        }
+
+    @Test
+    void cloneTest() throws CloneNotSupportedException {
+        // Klonowanie planszy
+        GameOfLifeBoard cloned = golb1.clone();
+
+        // 1. Sprawdzenie, czy instancje są różne
+        Assertions.assertNotSame(golb1, cloned);
+
+        // 2. Sprawdzenie struktury planszy
+        List<List<GameOfLifeCell>> originalBoard = golb1.getBoard();
+        List<List<GameOfLifeCell>> clonedBoard = cloned.getBoard();
+
+        Assertions.assertEquals(originalBoard.size(), clonedBoard.size());
+        Assertions.assertEquals(originalBoard.get(0).size(), clonedBoard.get(0).size());
+
+        // 3. Głębokie klonowanie - każda komórka powinna być nową instancją
+        for (int i = 0; i < originalBoard.size(); i++) {
+            List<GameOfLifeCell> originalRow = originalBoard.get(i);
+            List<GameOfLifeCell> clonedRow = clonedBoard.get(i);
+
+            Assertions.assertNotSame(originalRow, clonedRow);
+            for (int j = 0; j < originalRow.size(); j++) {
+                GameOfLifeCell originalCell = originalRow.get(j);
+                GameOfLifeCell clonedCell = clonedRow.get(j);
+
+                Assertions.assertNotSame(originalCell, clonedCell);
+                Assertions.assertEquals(originalCell, clonedCell);
+            }
+        }
+
+        // 4. Sprawdzenie, czy plansze są równe logicznie
+        Assertions.assertEquals(golb1, cloned);
+
+        // Sprawdzenie sąsiadów
+        for (int i = 0; i < cloned.getBoard().size(); i++) {
+            for (int j = 0; j < cloned.getBoard().get(0).size(); j++) {
+                GameOfLifeCell originalCell = golb1.getCell(j, i);
+                GameOfLifeCell clonedCell = cloned.getCell(j, i);
+
+                Assertions.assertNotSame(originalCell.getNeighbors(), clonedCell.getNeighbors());
+                Assertions.assertEquals(originalCell.getNeighbors(), clonedCell.getNeighbors());
+            }
+        }
+
+        golb1.set(0, 0, true);
+
+        // Sprawdzenie, czy zmiana w oryginale nie wpłynęła na klona
+        Assertions.assertNotEquals(golb1, cloned);
+        Assertions.assertFalse(cloned.get(0, 0));
+
+    }
 }

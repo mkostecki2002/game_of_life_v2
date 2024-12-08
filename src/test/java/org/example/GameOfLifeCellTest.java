@@ -28,7 +28,7 @@ class GameOfLifeCellTest {
     }
 
     @Test
-    void equalHashCodeTestGameOfLifeCell() {
+    void equalHashCodeCompareTestGameOfLifeCell() {
         GameOfLifeCell cellFalse1 = new GameOfLifeCell(false);
         GameOfLifeCell cellFalse2 = new GameOfLifeCell(false);
         GameOfLifeCell cellTrue = new GameOfLifeCell(true);
@@ -42,6 +42,10 @@ class GameOfLifeCellTest {
         //Null object or object from different class not equals
         Assertions.assertNotEquals(cellFalse1, null);
         Assertions.assertNotEquals(cellFalse2, new Object());
+
+        Assertions.assertEquals(0,cellFalse1.compareTo(cellFalse2));
+        Assertions.assertTrue(cellFalse2.compareTo(cellTrue) < 0);
+        Assertions.assertTrue(cellTrue.compareTo(cellFalse1) > 0);
     }
 
     @Test

@@ -54,17 +54,11 @@ public class GameOfLifeRow implements Cloneable {
     }
 
     @Override
-    public GameOfLifeRow clone() {
-        try {
-            GameOfLifeRow cloned = (GameOfLifeRow) super.clone();
-            List<GameOfLifeCell> clonedRow = new ArrayList<>();
-            for (GameOfLifeCell cell : this.row) {
-                clonedRow.add(cell.clone());
-            }
-            cloned.row = clonedRow;
-            return cloned;
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError("Cloning failed!", e);
+    public GameOfLifeRow clone() throws CloneNotSupportedException {
+        GameOfLifeRow cloned = new GameOfLifeRow(new ArrayList<>());
+        for (GameOfLifeCell cell : this.row) {
+            cloned.getRow().add(cell.clone());
         }
+        return cloned;
     }
 }

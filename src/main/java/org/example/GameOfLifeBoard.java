@@ -167,20 +167,26 @@ public class GameOfLifeBoard implements Serializable, Cloneable {
     }
 
     @Override
-    public GameOfLifeBoard clone() {
-        try {
-            GameOfLifeBoard cloned = (GameOfLifeBoard) super.clone();
-            cloned.board = new ArrayList<>();
-            for (List<GameOfLifeCell> row : this.board) {
-                List<GameOfLifeCell> clonedRow = new ArrayList<>();
-                for (GameOfLifeCell cell : row) {
-                    clonedRow.add(cell.clone());
-                }
-                cloned.board.add(clonedRow);
+    public GameOfLifeBoard clone() throws CloneNotSupportedException {
+        // Create a new instance with the same dimensions but empty board
+        GameOfLifeBoard cloned = new GameOfLifeBoard(this.board.get(0).size(), this.board.size(), 0, this.gols);
+
+        // Create a deep copy of the board
+        List<List<GameOfLifeCell>> clonedBoard = new ArrayList<>();
+        for (List<GameOfLifeCell> row : this.board) {
+            List<GameOfLifeCell> clonedRow = new ArrayList<>();
+            for (GameOfLifeCell cell : row) {
+                clonedRow.add(cell.clone()); // Ensure each cell is cloned
             }
-            return cloned;
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError("Cloning failed!", e);
+            clonedBoard.add(Collections.unmodifiableList(clonedRow)); // Make rows immutable
         }
+
+        // Set the cloned board and reinitialize neighbors
+        cloned.board = Collections.unmodifiableList(clonedBoard); // Make the board immutable
+        cloned.initializeNeighbors(cloned.board.get(0).size(), cloned.board.size());
+
+        return cloned;
     }
+
+
 }
