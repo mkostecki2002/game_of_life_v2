@@ -24,11 +24,6 @@ public class Main extends Application {
         stage.show();
     }
 
-    public void changeScene(String fxml) throws IOException {
-        Parent root = FXMLLoader.load(getClass().getResource(fxml));
-        primaryStage.getScene().setRoot(root);
-    }
-
     public static Stage getPrimaryStage() {
         return primaryStage;
     }

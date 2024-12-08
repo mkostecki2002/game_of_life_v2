@@ -5,23 +5,11 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
 public class BoardController {
-    private int density;
-    private int width;
-    private int height;
-
     @FXML
     private GridPane boardGrid;
 
     public void setData(int density, int width, int height) {
-        this.density = density;
-        this.width = width;
-        this.height = height;
-
         GameOfLifeBoard golb = new GameOfLifeBoard(width,height,density,new PlainGameOfLifeSimulator());
-
-        Label golbl = new Label("Game of Life BOARD");
-        //Main.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable().add(golbl);
-
 
         boardGrid.setHgap(40);
         boardGrid.setVgap(10);
@@ -36,9 +24,9 @@ public class BoardController {
                     label = new Label("x");
                     label.setStyle("-fx-text-fill: blue;");
                 }
-                if (width > 16) {
+                if (height > 16) {
                     label.setStyle(label.getStyle() + "-fx-font-size: 15px;");
-                } else if (width > 13) {
+                } else if (height > 13) {
                     label.setStyle(label.getStyle() + "-fx-font-size: 20px;");
                 } else {
                     label.setStyle(label.getStyle() + "-fx-font-size: 30px;");
@@ -47,5 +35,4 @@ public class BoardController {
             }
         }
     }
-
 }

@@ -2,7 +2,6 @@ package org.example;
 
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
-import org.jetbrains.annotations.NotNull;
 
 import java.io.Serializable;
 import java.util.ArrayList;
@@ -79,16 +78,20 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
     }
 
     @Override
-    public int compareTo(@NotNull GameOfLifeCell o) {
-        int valueComprasion = Boolean.compare(this.value, o.value);
-        if (valueComprasion != 0) {
-            return valueComprasion;
+    public int compareTo(GameOfLifeCell o) {
+        if (o == null) {
+            throw new NullPointerException();
+        } else {
+            int valueComprasion = Boolean.compare(this.value, o.value);
+            if (valueComprasion != 0) {
+                return valueComprasion;
+            }
+            return Integer.compare(this.neighbors.size(), o.neighbors.size());
         }
-        return Integer.compare(this.neighbors.size(), o.neighbors.size());
     }
 
     @Override
-    protected GameOfLifeCell clone() throws CloneNotSupportedException {
+    protected GameOfLifeCell clone() {
         GameOfLifeCell clone = new GameOfLifeCell(value);
         clone.neighbors = new ArrayList<>();
         for (GameOfLifeCell neighbor : neighbors) {

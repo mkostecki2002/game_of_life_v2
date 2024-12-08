@@ -12,6 +12,23 @@ import java.io.IOException;
 
 public class FormController {
 
+    @FXML
+    private Label valueOfBoardWidth;
+
+    @FXML
+    private Label valueOfBoardHeight;
+
+    @FXML
+    private ToggleGroup densityOfBoard;
+
+
+
+    @FXML
+    private Slider boardWidthSlider;
+
+    @FXML
+    private Slider boardHeightSlider;
+
     public enum OptionsOfDensity {
         LOW(10),
         MEDIUM(30),
@@ -23,17 +40,6 @@ public class FormController {
             this.percent = percent;
         }
     }
-
-    @FXML
-    private Slider boardWidthSlider;
-    private Slider boardHeightSlider;
-
-    @FXML
-    private Label valueOfBoardWidth;
-    private Label valueOfBoardHeight;
-
-    @FXML
-    private ToggleGroup densityOfBoard;
 
     @FXML
     public void initialize() {
@@ -50,8 +56,21 @@ public class FormController {
     @FXML
     public void start() throws IOException {
         if (boardWidthSlider != null && boardHeightSlider != null && densityOfBoard.getSelectedToggle() != null) {
+            RadioButton option = (RadioButton) densityOfBoard.getSelectedToggle();
+            String name = option.getId();
+            int valueOfWidth = (int) boardWidthSlider.getValue();
+            int valueOfHeight = (int) boardHeightSlider.getValue();
+            int valueOfDensity = switch (name) {
+                case "LOW" -> OptionsOfDensity.LOW.percent;
+                case "HIGH" -> OptionsOfDensity.HIGH.percent;
+                default -> OptionsOfDensity.MEDIUM.percent;
+            };
+
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/board.fxml"));
             Parent root = loader.load();
+
+            BoardController boardController = loader.getController();
+            boardController.setData(valueOfDensity,valueOfWidth,valueOfHeight);
 
             Stage stage = Main.getPrimaryStage();
             stage.getScene().setRoot(root);
@@ -59,17 +78,8 @@ public class FormController {
             stage.setResizable(true);
             stage.setMaximized(true);
             stage.setTitle("Game Of Life");
-            int valueOfWidth = (int) boardWidthSlider.getValue();
-            int valueOfHeight = (int) boardHeightSlider.getValue();
-            RadioButton option = (RadioButton) densityOfBoard.getSelectedToggle();
-            String name = option.getId();
-            int valueOfDensity = switch (name) {
-                case "LOW" -> OptionsOfDensity.LOW.percent;
-                case "HIGH" -> OptionsOfDensity.HIGH.percent;
-                default -> OptionsOfDensity.MEDIUM.percent;
-            };
-            BoardController boardController = loader.getController();
-            boardController.setData(valueOfDensity,valueOfWidth,valueOfHeight);
+
+
         } else {
             throw new IOException();
         }

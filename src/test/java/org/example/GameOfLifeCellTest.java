@@ -46,6 +46,7 @@ class GameOfLifeCellTest {
         Assertions.assertEquals(0,cellFalse1.compareTo(cellFalse2));
         Assertions.assertTrue(cellFalse2.compareTo(cellTrue) < 0);
         Assertions.assertTrue(cellTrue.compareTo(cellFalse1) > 0);
+        Assertions.assertThrows(NullPointerException.class,() -> cellFalse1.compareTo(null));
     }
 
     @Test
