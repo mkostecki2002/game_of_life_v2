@@ -33,9 +33,10 @@ class GameOfLifeBoardTest {
                 Arrays.asList(new GameOfLifeCell(false),new GameOfLifeCell(false)),
                 Arrays.asList(new GameOfLifeCell(false),new GameOfLifeCell(false))
         );
-        GameOfLifeBoard golb1 = new GameOfLifeBoard(2,3,new PlainGameOfLifeSimulator());
-        GameOfLifeBoard golb2 = new GameOfLifeBoard(2,3,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb1 = new GameOfLifeBoard(2,3, 30, new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb2 = new GameOfLifeBoard(2,3, 30, new PlainGameOfLifeSimulator());
         golb2.setBoard(testBoard);
+        System.out.println(golb2.getBoard());
 
         List<List<GameOfLifeCell>> golb1TestBoard = golb1.getBoard();
         List<List<GameOfLifeCell>> golb2TestBoard = golb2.getBoard();

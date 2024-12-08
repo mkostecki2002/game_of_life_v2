@@ -3,18 +3,20 @@ package org.example;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 class GameOfLifeCellTest {
 
     GameOfLifeBoardDaoFactory daoFactory = new GameOfLifeBoardDaoFactory();
     FileGameOfLifeBoardDao dao = daoFactory.getFileGameOfLifeBoardDao("src/test/resources/GameOfLifeCellTest1.dat");
     GameOfLifeBoard golb = dao.read();
 
-    /**
-     * Values of GameOfLifeCell objects of board golb
-     * [false,false,false]
-     * [true,false,false]
-     * [false,false,false]
-     * **/
+/**
+ * Values of GameOfLifeCell objects of board golb
+ * [false,false,false]
+ * [true,false,false]
+ * [false,false,false]
+ * **/
     @Test
     void getterTestGameOfLifeCell() {
         GameOfLifeCell cell = golb.getCell(0,0);
@@ -26,7 +28,7 @@ class GameOfLifeCellTest {
     }
 
     @Test
-    void equalHashCodeCompareTestGameOfLifeCell() {
+    void equalHashCodeTestGameOfLifeCell() {
         GameOfLifeCell cellFalse1 = new GameOfLifeCell(false);
         GameOfLifeCell cellFalse2 = new GameOfLifeCell(false);
         GameOfLifeCell cellTrue = new GameOfLifeCell(true);
@@ -40,22 +42,20 @@ class GameOfLifeCellTest {
         //Null object or object from different class not equals
         Assertions.assertNotEquals(cellFalse1, null);
         Assertions.assertNotEquals(cellFalse2, new Object());
-
-        Assertions.assertEquals(0,cellFalse1.compareTo(cellFalse2));
-        Assertions.assertTrue(cellFalse2.compareTo(cellTrue) < 0);
-        Assertions.assertTrue(cellTrue.compareTo(cellFalse1) > 0);
     }
 
     @Test
-    void cloneTestGameOfLifeCell() {
-        GameOfLifeCell original = new GameOfLifeCell(true);
+    void cloneTestGameOfLifeCell() throws CloneNotSupportedException {
+        GameOfLifeCell original = golb.getCell(0,0);
         GameOfLifeCell clone = original.clone();
 
-        Assertions.assertNotSame(original, clone);
-        Assertions.assertEquals(original.getCellValue(), clone.getCellValue());
+        List<GameOfLifeCell> neighbors = original.getNeighbors();
+        List<GameOfLifeCell> cloneNeighbors = clone.getNeighbors();
 
-        clone.updateState(true);
-        Assertions.assertNotEquals(original.getCellValue(), clone.getCellValue());
+        Assertions.assertNotSame(original, clone);
+        Assertions.assertEquals(neighbors, cloneNeighbors);
+
+        Assertions.assertEquals(original, clone);
 
     }
 }

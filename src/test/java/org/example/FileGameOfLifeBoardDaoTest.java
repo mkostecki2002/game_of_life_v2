@@ -39,7 +39,7 @@ class FileGameOfLifeBoardDaoTest {
 
         if (isDirectoryEmpty){
         //GameOfLifeBoard Data
-        GameOfLifeBoard golb1 = new GameOfLifeBoard(5,5,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb1 = new GameOfLifeBoard(5,5,30,new PlainGameOfLifeSimulator());
 
         List<List<GameOfLifeCell>> testBoard1 = new ArrayList<>(
                 Arrays.asList(
@@ -61,8 +61,8 @@ class FileGameOfLifeBoardDaoTest {
                                 new GameOfLifeCell(true),
                                 new GameOfLifeCell(false),
                                 new GameOfLifeCell(true),
-                                new GameOfLifeCell(true),
-                                new GameOfLifeCell(true)
+                                new GameOfLifeCell(false),
+                                new GameOfLifeCell(false)
                         ),
                         Arrays.asList(
                                 new GameOfLifeCell(false),
@@ -83,9 +83,9 @@ class FileGameOfLifeBoardDaoTest {
 
         golb1.setBoard(testBoard1);
 
-        GameOfLifeBoard golb2 = new GameOfLifeBoard(3,3,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb2 = new GameOfLifeBoard(3,3, 30,new PlainGameOfLifeSimulator());
         List<List<GameOfLifeCell>> testBoard2 = golb2.getBoard();
-        GameOfLifeBoard golb3 = new GameOfLifeBoard(3,3,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb3 = new GameOfLifeBoard(3,3, 30, new PlainGameOfLifeSimulator());
         golb3.setBoard(testBoard2);
 
         dao1.write(golb1);
@@ -112,7 +112,7 @@ class FileGameOfLifeBoardDaoTest {
                         )
                 )
         );
-        GameOfLifeBoard golb4 = new GameOfLifeBoard(3,3,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb4 = new GameOfLifeBoard(3,3, 30, new PlainGameOfLifeSimulator());
         golb4.setBoard(testBoard3);
         dao4.write(golb4);
 
@@ -137,7 +137,7 @@ class FileGameOfLifeBoardDaoTest {
                         )
                 )
         );
-        GameOfLifeBoard golb5 = new GameOfLifeBoard(3,3,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb5 = new GameOfLifeBoard(3,3, 30, new PlainGameOfLifeSimulator());
         golb5.setBoard(testBoard4);
 
         dao5.write(golb5);
@@ -151,7 +151,7 @@ class FileGameOfLifeBoardDaoTest {
         FileGameOfLifeBoardDao dao = factory.getFileGameOfLifeBoardDao(pathOfTestData.toString());
         FileGameOfLifeBoardDao daoNotExisting = factory.getFileGameOfLifeBoardDao("src/test/resources/neverExist.dat");
 
-        GameOfLifeBoard golb1 = new GameOfLifeBoard(3,3,new PlainGameOfLifeSimulator());
+        GameOfLifeBoard golb1 = new GameOfLifeBoard(3,3, 30, new PlainGameOfLifeSimulator());
         dao.write(golb1);
 
         //Expect that dao.close() won't change anything

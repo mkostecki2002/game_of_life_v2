@@ -88,16 +88,12 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
     }
 
     @Override
-    protected GameOfLifeCell clone() {
-        try {
-            GameOfLifeCell cloned = (GameOfLifeCell) super.clone();
-            cloned.neighbors = new ArrayList<>();
-            for (GameOfLifeCell neighbor : this.neighbors) {
-                cloned.neighbors.add(neighbor.clone());
-            }
-            return cloned;
-        } catch (CloneNotSupportedException e) {
-            throw new AssertionError("Cloning not supported", e);
+    protected GameOfLifeCell clone() throws CloneNotSupportedException {
+        GameOfLifeCell clone = new GameOfLifeCell(value);
+        clone.neighbors = new ArrayList<>();
+        for (GameOfLifeCell neighbor : neighbors) {
+            clone.neighbors.add(new GameOfLifeCell(neighbor.value));
         }
+        return clone;
     }
 }
