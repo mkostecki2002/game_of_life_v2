@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class GameOfLifeCell implements Serializable {
+public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameOfLifeCell> {
 
     private boolean value;
     private List<GameOfLifeCell> neighbors = new ArrayList<>();
@@ -78,4 +78,26 @@ public class GameOfLifeCell implements Serializable {
         return "GameOfLifeCell [value=" + value + "]";
     }
 
+    @Override
+    public int compareTo(@NotNull GameOfLifeCell o) {
+        int valueComprasion = Boolean.compare(this.value, o.value);
+        if (valueComprasion != 0) {
+            return valueComprasion;
+        }
+        return Integer.compare(this.neighbors.size(), o.neighbors.size());
+    }
+
+    @Override
+    protected GameOfLifeCell clone() {
+        try {
+            GameOfLifeCell cloned = (GameOfLifeCell) super.clone();
+            cloned.neighbors = new ArrayList<>();
+            for (GameOfLifeCell neighbor : this.neighbors) {
+                cloned.neighbors.add(neighbor.clone());
+            }
+            return cloned;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError("Cloning not supported", e);
+        }
+    }
 }

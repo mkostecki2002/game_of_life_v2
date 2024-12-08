@@ -7,7 +7,7 @@ import java.io.Serializable;
 import java.util.*;
 import java.lang.Math;
 
-public class GameOfLifeBoard implements Serializable {
+public class GameOfLifeBoard implements Serializable, Cloneable {
     private final GameOfLifeSimulator gols;
     private List<List<GameOfLifeCell>> board;
 
@@ -164,5 +164,23 @@ public class GameOfLifeBoard implements Serializable {
             }
         }
         return "GameOfLifeBoard [board=" + cells + "]";
+    }
+
+    @Override
+    public GameOfLifeBoard clone() {
+        try {
+            GameOfLifeBoard cloned = (GameOfLifeBoard) super.clone();
+            cloned.board = new ArrayList<>();
+            for (List<GameOfLifeCell> row : this.board) {
+                List<GameOfLifeCell> clonedRow = new ArrayList<>();
+                for (GameOfLifeCell cell : row) {
+                    clonedRow.add(cell.clone());
+                }
+                cloned.board.add(clonedRow);
+            }
+            return cloned;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError("Cloning failed!", e);
+        }
     }
 }

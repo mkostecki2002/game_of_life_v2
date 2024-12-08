@@ -47,4 +47,22 @@ class GameOfLifeRowTest {
         //HashCode tests
         Assertions.assertEquals(rowTest1.hashCode(),rowTest2.hashCode());
     }
+
+    @Test
+    void cloneTest() {
+        GameOfLifeRow original = golb.getRow(1);
+        GameOfLifeRow cloned = original.clone();
+
+        Assertions.assertNotSame(original, cloned);
+        Assertions.assertNotSame(original.getRow(), cloned.getRow());
+        Assertions.assertEquals(original, cloned);
+
+        for (int i = 0; i < original.getRow().size(); i++) {
+            GameOfLifeCell originalCell = original.getRow().get(i);
+            GameOfLifeCell clonedCell = cloned.getRow().get(i);
+
+            Assertions.assertNotSame(originalCell, clonedCell);
+            Assertions.assertEquals(originalCell, clonedCell);
+        }
+    }
 }

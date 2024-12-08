@@ -3,9 +3,10 @@ package org.example;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.util.ArrayList;
 import java.util.List;
 
-public class GameOfLifeColumn{
+public class GameOfLifeColumn implements Cloneable {
     private List<GameOfLifeCell> column;
 
     public GameOfLifeColumn(List<GameOfLifeCell> column) {
@@ -50,5 +51,20 @@ public class GameOfLifeColumn{
     @Override
     public String toString() {
         return "GameOfLifeColumn [alive cells=" + countAliveCells() + ", dead cells=" + countDeadCells() + "]";
+    }
+
+    @Override
+    public GameOfLifeColumn clone() {
+        try {
+            GameOfLifeColumn cloned = (GameOfLifeColumn) super.clone();
+            List<GameOfLifeCell> clonedColumn = new ArrayList<>();
+            for (GameOfLifeCell cell : this.column) {
+                clonedColumn.add(cell.clone());
+            }
+            cloned.column = clonedColumn;
+            return cloned;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError("Cloning failed!", e);
+        }
     }
 }
