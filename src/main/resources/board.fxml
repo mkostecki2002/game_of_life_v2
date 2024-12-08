@@ -1,10 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.BoardController">
-   <children>
-      <GridPane fx:id="boardGrid" alignment="CENTER" />
-   </children>
-</StackPane>
+<BorderPane style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.BoardController">
+   <center>
+      <StackPane>
+         <children>
+            <GridPane fx:id="boardGrid" alignment="CENTER" />
+         </children>
+      </StackPane>
+   </center>
+   <left>
+      <AnchorPane style="-fx-background-color: black;" BorderPane.alignment="CENTER" />
+   </left>
+   <right>
+      <AnchorPane BorderPane.alignment="CENTER" />
+   </right>
+   <top>
+      <VBox alignment="TOP_CENTER" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="BOARD" textFill="GREEN">
+               <font>
+                  <Font size="24.0" />
+               </font>
+            </Label>
+         </children>
+      </VBox>
+   </top>
+   <bottom>
+      <VBox alignment="TOP_CENTER" BorderPane.alignment="CENTER">
+         <children>
+            <Label text="o" textFill="GREEN">
+               <graphic>
+                  <Label text="alive cells - " textFill="WHITE" />
+               </graphic>
+            </Label>
+            <Label text="x" textFill="BLUE">
+               <graphic>
+                  <Label text="dead cells - " textFill="WHITE" />
+               </graphic>
+            </Label>
+         </children>
+      </VBox>
+   </bottom>
+</BorderPane>
