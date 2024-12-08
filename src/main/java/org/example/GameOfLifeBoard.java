@@ -5,7 +5,6 @@ import org.apache.commons.lang3.builder.HashCodeBuilder;
 
 import java.io.Serializable;
 import java.util.*;
-import java.lang.Math;
 
 public class GameOfLifeBoard implements Serializable, Cloneable {
     private final GameOfLifeSimulator gols;
@@ -27,8 +26,8 @@ public class GameOfLifeBoard implements Serializable, Cloneable {
             GameOfLifeCell [] row = new GameOfLifeCell[width];
 
             for (int j = 0; j < width; j++) {
-                if ((Math.abs(counter - (densityValue * height * width)))
-                        > ((Math.abs(++counter - (densityValue * height * width))))) {
+                if (Math.abs(counter - (densityValue * height * width))
+                        > Math.abs(++counter - (densityValue * height * width))) {
                     row[j] = new GameOfLifeCell(true);
                 } else {
                     row[j] = new GameOfLifeCell(false);

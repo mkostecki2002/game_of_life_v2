@@ -1,18 +1,13 @@
 package org.example;
 
 import javafx.fxml.FXML;
-
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
-
 public class BoardController {
     private int density;
-    private int width, height;
+    private int width;
+    private int height;
 
     @FXML
     private GridPane boardGrid;
@@ -25,7 +20,7 @@ public class BoardController {
         GameOfLifeBoard golb = new GameOfLifeBoard(width,height,density,new PlainGameOfLifeSimulator());
 
         Label golbl = new Label("Game of Life BOARD");
-//        Main.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable().add(golbl);
+        //Main.getPrimaryStage().getScene().getRoot().getChildrenUnmodifiable().add(golbl);
 
 
         boardGrid.setHgap(40);

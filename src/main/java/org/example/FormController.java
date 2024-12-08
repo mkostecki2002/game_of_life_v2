@@ -25,10 +25,12 @@ public class FormController {
     }
 
     @FXML
-    private Slider boardWidthSlider, boardHeightSlider;
+    private Slider boardWidthSlider;
+    private Slider boardHeightSlider;
 
     @FXML
-    private Label valueOfBoardWidth, valueOfBoardHeight;
+    private Label valueOfBoardWidth;
+    private Label valueOfBoardHeight;
 
     @FXML
     private ToggleGroup densityOfBoard;
@@ -48,16 +50,6 @@ public class FormController {
     @FXML
     public void start() throws IOException {
         if (boardWidthSlider != null && boardHeightSlider != null && densityOfBoard.getSelectedToggle() != null) {
-            int valueOfWidth = (int) boardWidthSlider.getValue();
-            int valueOfHeight = (int) boardHeightSlider.getValue();
-            RadioButton option = (RadioButton) densityOfBoard.getSelectedToggle();
-            String name = option.getId();
-            int valueOfDensity = switch (name) {
-                case "LOW" -> OptionsOfDensity.LOW.percent;
-                case "HIGH" -> OptionsOfDensity.HIGH.percent;
-                default -> OptionsOfDensity.MEDIUM.percent;
-            };
-
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/board.fxml"));
             Parent root = loader.load();
 
@@ -67,7 +59,15 @@ public class FormController {
             stage.setResizable(true);
             stage.setMaximized(true);
             stage.setTitle("Game Of Life");
-
+            int valueOfWidth = (int) boardWidthSlider.getValue();
+            int valueOfHeight = (int) boardHeightSlider.getValue();
+            RadioButton option = (RadioButton) densityOfBoard.getSelectedToggle();
+            String name = option.getId();
+            int valueOfDensity = switch (name) {
+                case "LOW" -> OptionsOfDensity.LOW.percent;
+                case "HIGH" -> OptionsOfDensity.HIGH.percent;
+                default -> OptionsOfDensity.MEDIUM.percent;
+            };
             BoardController boardController = loader.getController();
             boardController.setData(valueOfDensity,valueOfWidth,valueOfHeight);
         } else {
