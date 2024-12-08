@@ -10,9 +10,15 @@ import java.lang.Math;
 public class GameOfLifeBoard implements Serializable, Cloneable {
     private final GameOfLifeSimulator gols;
     private List<List<GameOfLifeCell>> board;
+    private int width;
+    private int height;
+    private int density;
 
     public GameOfLifeBoard(int width, int height, int density, GameOfLifeSimulator gols) {
         this.gols = gols;
+        this.width = width;
+        this.height = height;
+        this.density = density;
         this.board = new ArrayList<>();
 
         int counter = 0;
@@ -167,26 +173,17 @@ public class GameOfLifeBoard implements Serializable, Cloneable {
     }
 
     @Override
-    public GameOfLifeBoard clone() throws CloneNotSupportedException {
-        // Create a new instance with the same dimensions but empty board
-        GameOfLifeBoard cloned = new GameOfLifeBoard(this.board.get(0).size(), this.board.size(), 0, this.gols);
-
-        // Create a deep copy of the board
-        List<List<GameOfLifeCell>> clonedBoard = new ArrayList<>();
-        for (List<GameOfLifeCell> row : this.board) {
-            List<GameOfLifeCell> clonedRow = new ArrayList<>();
-            for (GameOfLifeCell cell : row) {
-                clonedRow.add(cell.clone()); // Ensure each cell is cloned
+    protected GameOfLifeBoard clone() throws CloneNotSupportedException {
+        GameOfLifeBoard clone = new GameOfLifeBoard(width, height, density, gols);
+        List<List<GameOfLifeCell>> cloneBoard = new ArrayList<>();
+        for (int i = 0; i < board.size(); i++) {
+            List<GameOfLifeCell> row = new ArrayList<>();
+            for (int j = 0; j < board.get(i).size(); j++) {
+                row.add(board.get(i).get(j).clone());
             }
-            clonedBoard.add(Collections.unmodifiableList(clonedRow)); // Make rows immutable
+            cloneBoard.add(row);
         }
-
-        // Set the cloned board and reinitialize neighbors
-        cloned.board = Collections.unmodifiableList(clonedBoard); // Make the board immutable
-        cloned.initializeNeighbors(cloned.board.get(0).size(), cloned.board.size());
-
-        return cloned;
+        clone.setBoard(cloneBoard);
+        return clone;
     }
-
-
 }

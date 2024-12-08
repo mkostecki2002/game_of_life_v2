@@ -153,11 +153,11 @@ class GameOfLifeBoardTest {
             }
         }
 
-        golb1.set(0, 0, true);
+        golb1.set(1, 0, true);
 
         // Sprawdzenie, czy zmiana w oryginale nie wpłynęła na klona
         Assertions.assertNotEquals(golb1, cloned);
-        Assertions.assertFalse(cloned.get(0, 0));
+        Assertions.assertFalse(cloned.get(1, 0));
 
     }
 }
