@@ -57,6 +57,8 @@
                   <Font size="24.0" />
                </font>
             </Button>
+            <Button layoutX="14.0" layoutY="18.0" mnemonicParsing="false" onAction="#setEnglish" text="EN" />
+            <Button layoutX="56.0" layoutY="18.0" mnemonicParsing="false" onAction="#setPolish" text="PL" />
          </children>
       </AnchorPane>
       <AnchorPane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: black;">

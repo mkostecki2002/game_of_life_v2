@@ -8,9 +8,14 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Locale;
+import java.util.ResourceBundle;
 
 
 public class FormController {
+
+    private Locale locale;
+    private ResourceBundle bundle;
 
     @FXML
     private Label valueOfBoardWidth;
@@ -26,6 +31,16 @@ public class FormController {
 
     @FXML
     private Slider boardHeightSlider;
+
+    @FXML
+    private Label boardWidthLabel;
+
+    @FXML
+    private Label boardHeightLabel;
+
+    @FXML
+    private Button startButton;
+
 
     public enum OptionsOfDensity {
         LOW(10),
@@ -81,5 +96,23 @@ public class FormController {
         } else {
             throw new IOException();
         }
+    }
+
+    public void loadLanguage(String languageCode) {
+        locale = new Locale(languageCode);
+        bundle = ResourceBundle.getBundle("lang", locale);
+        boardWidthLabel.setText(bundle.getString("slider.boardWidth"));
+        boardHeightLabel.setText(bundle.getString("slider.boardHeight"));
+        startButton.setText(bundle.getString("button.start"));
+    }
+
+    @FXML
+    public void setEnglish() {
+        loadLanguage("en");
+    }
+
+    @FXML
+    public void setPolish() {
+        loadLanguage("pl");
     }
 }

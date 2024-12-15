@@ -9,6 +9,7 @@ import javafx.stage.Stage;
 
 import java.io.File;
 import java.io.FileNotFoundException;
+import java.util.ResourceBundle;
 import java.util.Scanner;
 
 public class BoardController {
@@ -16,6 +17,24 @@ public class BoardController {
     GameOfLifeBoard golb;
     GameOfLifeCellStringConverter converter = new GameOfLifeCellStringConverter();
     FileChooser fileChooser = new FileChooser();
+
+    @FXML
+    private Menu fileMenu;
+
+    @FXML
+    private MenuItem saveMenuItem;
+
+    @FXML
+    private MenuItem loadMenuItem;
+
+    @FXML
+    private Label boardLabel;
+
+    @FXML
+    private Button simulationButton;
+
+    private ResourceBundle bundle;
+
     @FXML
     private GridPane boardGrid;
 
@@ -102,5 +121,6 @@ public class BoardController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
 
 }
