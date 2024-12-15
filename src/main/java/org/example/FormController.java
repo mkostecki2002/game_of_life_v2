@@ -21,8 +21,6 @@ public class FormController {
     @FXML
     private ToggleGroup densityOfBoard;
 
-
-
     @FXML
     private Slider boardWidthSlider;
 

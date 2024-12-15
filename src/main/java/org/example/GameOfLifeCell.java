@@ -3,6 +3,8 @@ package org.example;
 import org.apache.commons.lang3.builder.EqualsBuilder;
 import org.apache.commons.lang3.builder.HashCodeBuilder;
 
+import java.beans.PropertyChangeListener;
+import java.beans.PropertyChangeSupport;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +14,7 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
 
     private boolean value;
     private List<GameOfLifeCell> neighbors = new ArrayList<>();
+    private final PropertyChangeSupport support = new PropertyChangeSupport(this);
 
     public GameOfLifeCell(boolean value) {
         this.value = value;
@@ -53,7 +56,17 @@ public class GameOfLifeCell implements Serializable, Cloneable, Comparable<GameO
     }
 
     public void updateState(boolean newState) {
+        boolean oldState = value;
         value = newState;
+        support.firePropertyChange("value", oldState, newState);
+    }
+
+    public void addPropertyChangeListener(PropertyChangeListener listener) {
+        support.addPropertyChangeListener(listener);
+    }
+
+    public void removePropertyChangeListener(PropertyChangeListener listener) {
+        support.removePropertyChangeListener(listener);
     }
 
     @Override
