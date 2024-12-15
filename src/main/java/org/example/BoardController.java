@@ -4,17 +4,31 @@ import javafx.beans.property.BooleanProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
+import javafx.stage.FileChooser;
+import javafx.stage.Stage;
+
+import java.io.File;
+import java.io.FileNotFoundException;
+import java.util.Scanner;
 
 public class BoardController {
 
     GameOfLifeBoard golb;
     GameOfLifeCellStringConverter converter = new GameOfLifeCellStringConverter();
-
+    FileChooser fileChooser = new FileChooser();
     @FXML
     private GridPane boardGrid;
 
     public void setData(int density, int width, int height) {
         golb = new GameOfLifeBoard(width,height,density,new PlainGameOfLifeSimulator());
+        renderBoard();
+    }
+
+    private void renderBoard() {
+        boardGrid.getChildren().clear(); // Usuwa wszystkie dzieci z GridPane
+
+        int height = golb.getBoard().size();
+        int width = golb.getBoard().getFirst().size();
 
         boardGrid.setHgap(40);
         boardGrid.setVgap(10);
@@ -23,12 +37,11 @@ public class BoardController {
             for (int j = 0; j < width; j++) {
                 Label label;
 
-                BooleanProperty cellProperty = GameOfLifeCellAdapter.createBooleanPropertyGameOfLifeCell(golb.getCell(j,i));
+                BooleanProperty cellProperty = GameOfLifeCellAdapter.createBooleanPropertyGameOfLifeCell(golb.getCell(j, i));
 
                 String[] separateString = converter.toString(cellProperty.get()).split(";");
                 label = new Label(separateString[0]);
                 label.setStyle("-fx-text-fill: " + separateString[1] + ";");
-
 
                 if (height > 16) {
                     label.setStyle(label.getStyle() + "-fx-font-size: 15px;");
@@ -37,13 +50,14 @@ public class BoardController {
                 } else {
                     label.setStyle(label.getStyle() + "-fx-font-size: 30px;");
                 }
+
                 boardGrid.add(label, j, i);
 
                 label.setOnMouseClicked(mouseEvent -> updateLabel(label, cellProperty));
             }
         }
-
     }
+
 
     public void updateLabel(Label label, BooleanProperty cell) {
         cell.set(!cell.get());
@@ -51,4 +65,42 @@ public class BoardController {
         label.setText(separateString[0]);
         label.setStyle(label.getStyle() + "-fx-text-fill: " + separateString[1] + ";");
     }
+
+    @FXML
+    void save() {
+        File file = fileChooser.showSaveDialog(new Stage());
+        if (file != null) {
+            FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.getAbsolutePath());
+            try {
+                dao.write(golb);
+            } catch (RuntimeException e) {
+                e.printStackTrace();
+                showAlert("Error", "Could not save the file!");
+            }
+        }
+    }
+
+    @FXML
+    void load() {
+        File file = fileChooser.showOpenDialog(new Stage());
+        if (file != null) {
+            FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.getAbsolutePath());
+            try {
+                golb = dao.read();
+                renderBoard();
+            } catch (RuntimeException e) {
+                e.printStackTrace();
+                showAlert("Error", "Could not load the file!");
+            }
+        }
+    }
+
+    private void showAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
 }
