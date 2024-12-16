@@ -125,6 +125,11 @@ public class FormController {
         loadLanguage(new Locale("en"));
     }
 
+    @FXML
+    public void setPolish() {
+        loadLanguage(new Locale("pl"));
+    }
+
     public void loadLanguage(Locale locale) {
         bundle = ResourceBundle.getBundle("bundle/lang", locale);
         updateLanguage();
@@ -144,9 +149,4 @@ public class FormController {
             HIGH.setToggleGroup(densityOfBoard);
         }
     }
-
-//    @FXML
-//    public void setPolish() {
-//        loadLanguage("pl");
-//    }
 }
