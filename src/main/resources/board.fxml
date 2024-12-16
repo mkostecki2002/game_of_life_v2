@@ -32,15 +32,15 @@
          <children>
             <MenuBar>
               <menus>
-                <Menu mnemonicParsing="false" text="File">
+                <Menu fx:id="file" mnemonicParsing="false" text="File">
                   <items>
-                    <MenuItem mnemonicParsing="false" onAction="#save" text="Save" />
-                        <MenuItem mnemonicParsing="false" onAction="#load" text="Load" />
+                    <MenuItem fx:id="save" mnemonicParsing="false" onAction="#save" text="Save" />
+                        <MenuItem id="load" fx:id="load" mnemonicParsing="false" onAction="#load" text="Load" />
                   </items>
                 </Menu>
               </menus>
             </MenuBar>
-            <Label text="BOARD" textFill="GREEN">
+            <Label fx:id="boardLabel" text="BOARD" textFill="GREEN">
                <font>
                   <Font size="24.0" />
                </font>
@@ -51,19 +51,19 @@
    <bottom>
       <VBox alignment="TOP_CENTER" BorderPane.alignment="CENTER">
          <children>
-            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" text="DO SIMULATION STEP" textAlignment="CENTER">
+            <Button fx:id="simulationButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" text="DO SIMULATION STEP" textAlignment="CENTER">
                <VBox.margin>
                   <Insets bottom="20.0" />
                </VBox.margin>
             </Button>
             <Label text="o" textFill="GREEN">
                <graphic>
-                  <Label text="alive cells - " textFill="WHITE" />
+                  <Label fx:id="aliveCellsLabel" text="alive cells - " textFill="WHITE" />
                </graphic>
             </Label>
             <Label text="x" textFill="BLUE">
                <graphic>
-                  <Label text="dead cells - " textFill="WHITE" />
+                  <Label fx:id="deadCellsLabel" text="dead cells - " textFill="WHITE" />
                </graphic>
             </Label>
          </children>

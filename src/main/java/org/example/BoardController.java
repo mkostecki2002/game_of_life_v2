@@ -19,13 +19,13 @@ public class BoardController {
     FileChooser fileChooser = new FileChooser();
 
     @FXML
-    private Menu fileMenu;
+    private Menu file;
 
     @FXML
-    private MenuItem saveMenuItem;
+    private MenuItem save;
 
     @FXML
-    private MenuItem loadMenuItem;
+    private MenuItem load;
 
     @FXML
     private Label boardLabel;
@@ -33,18 +33,35 @@ public class BoardController {
     @FXML
     private Button simulationButton;
 
+    @FXML
+    private Label aliveCellsLabel;
+
+    @FXML
+    private Label deadCellsLabel;
+
+    @FXML
     private ResourceBundle bundle;
 
     @FXML
     private GridPane boardGrid;
 
-    public void setData(int density, int width, int height) {
+    public void setData(int density, int width, int height, ResourceBundle bundle) {
         golb = new GameOfLifeBoard(width,height,density,new PlainGameOfLifeSimulator());
+        this.bundle = bundle;
+        if (bundle != null) {
+            file.setText(bundle.getString("menu.file"));
+            save.setText(bundle.getString("menu.save"));
+            load.setText(bundle.getString("menu.load"));
+            boardLabel.setText(bundle.getString("board.label"));
+            aliveCellsLabel.setText(bundle.getString("alive.cells"));
+            deadCellsLabel.setText(bundle.getString("dead.cells"));
+            simulationButton.setText(bundle.getString("button.simulation"));
+        }
         renderBoard();
     }
 
     private void renderBoard() {
-        boardGrid.getChildren().clear(); // Usuwa wszystkie dzieci z GridPane
+        boardGrid.getChildren().clear();
 
         int height = golb.getBoard().size();
         int width = golb.getBoard().getFirst().size();
@@ -76,7 +93,6 @@ public class BoardController {
             }
         }
     }
-
 
     public void updateLabel(Label label, BooleanProperty cell) {
         cell.set(!cell.get());
@@ -121,6 +137,4 @@ public class BoardController {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
-
 }

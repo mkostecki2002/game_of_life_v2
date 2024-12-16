@@ -15,6 +15,8 @@ import java.util.ResourceBundle;
 public class FormController {
 
     private Locale locale;
+
+    @FXML
     private ResourceBundle bundle;
 
     @FXML
@@ -32,14 +34,30 @@ public class FormController {
     @FXML
     private Slider boardHeightSlider;
 
+    //Bundle LANG
     @FXML
-    private Label boardWidthLabel;
+    private Label titleString;
 
     @FXML
-    private Label boardHeightLabel;
+    private Label boardWidthString;
 
     @FXML
-    private Button startButton;
+    private Label boardHeightString;
+
+    @FXML
+    private Label boardDensityString;
+
+    @FXML
+    private RadioButton LOW;
+
+    @FXML
+    private RadioButton MEDIUM;
+
+    @FXML
+    private RadioButton HIGH;
+
+    @FXML
+    private Button buttonEN;
 
 
     public enum OptionsOfDensity {
@@ -53,6 +71,7 @@ public class FormController {
             this.percent = percent;
         }
     }
+
 
     @FXML
     public void initialize() {
@@ -80,39 +99,54 @@ public class FormController {
             };
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/board.fxml"));
+            loader.setResources(bundle);
             Parent root = loader.load();
-
             BoardController boardController = loader.getController();
-            boardController.setData(valueOfDensity,valueOfWidth,valueOfHeight);
+
+            boardController.setData(valueOfDensity,valueOfWidth,valueOfHeight,bundle);
+
 
             Stage stage = Main.getPrimaryStage();
             stage.getScene().setRoot(root);
-
             stage.setResizable(true);
             stage.setMaximized(true);
-            stage.setTitle("Game Of Life");
+            stage.setTitle(bundle.getString("game.title"));
 
 
-        } else {
-            throw new IOException();
         }
     }
 
-    public void loadLanguage(String languageCode) {
-        locale = new Locale(languageCode);
-        bundle = ResourceBundle.getBundle("lang", locale);
-        boardWidthLabel.setText(bundle.getString("slider.boardWidth"));
-        boardHeightLabel.setText(bundle.getString("slider.boardHeight"));
-        startButton.setText(bundle.getString("button.start"));
+    public void setBundle(ResourceBundle bundle) {
+        this.bundle = bundle;
+        updateLanguage();
     }
-
     @FXML
     public void setEnglish() {
-        loadLanguage("en");
+        loadLanguage(new Locale("en"));
     }
 
-    @FXML
-    public void setPolish() {
-        loadLanguage("pl");
+    public void loadLanguage(Locale locale) {
+        bundle = ResourceBundle.getBundle("bundle/lang", locale);
+        updateLanguage();
     }
+
+    public void updateLanguage() {
+        if (bundle != null) {
+            boardWidthString.setText(bundle.getString("slider.boardWidth"));
+            boardHeightString.setText(bundle.getString("slider.boardHeight"));
+            boardDensityString.setText(bundle.getString("slider.boardDensity"));
+            titleString.setText(bundle.getString("game.title"));
+            LOW.setText(bundle.getString("density.low"));
+            LOW.setToggleGroup(densityOfBoard);
+            MEDIUM.setText(bundle.getString("density.medium"));
+            MEDIUM.setToggleGroup(densityOfBoard);
+            HIGH.setText(bundle.getString("density.high"));
+            HIGH.setToggleGroup(densityOfBoard);
+        }
+    }
+
+//    @FXML
+//    public void setPolish() {
+//        loadLanguage("pl");
+//    }
 }
