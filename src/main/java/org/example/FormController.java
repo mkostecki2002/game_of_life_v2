@@ -14,8 +14,6 @@ import java.util.ResourceBundle;
 
 public class FormController {
 
-    private Locale locale;
-
     @FXML
     private ResourceBundle bundle;
 
@@ -48,13 +46,13 @@ public class FormController {
     private Label boardDensityString;
 
     @FXML
-    private RadioButton LOW;
+    private RadioButton low;
 
     @FXML
-    private RadioButton MEDIUM;
+    private RadioButton medium;
 
     @FXML
-    private RadioButton HIGH;
+    private RadioButton high;
 
     @FXML
     private Button buttonEN;
@@ -77,9 +75,9 @@ public class FormController {
     public void initialize() {
         densityOfBoard = new ToggleGroup();
 
-        LOW.setToggleGroup(densityOfBoard);
-        MEDIUM.setToggleGroup(densityOfBoard);
-        HIGH.setToggleGroup(densityOfBoard);
+        low.setToggleGroup(densityOfBoard);
+        medium.setToggleGroup(densityOfBoard);
+        high.setToggleGroup(densityOfBoard);
 
         valueOfBoardWidth.setText("" + (int) boardWidthSlider.getValue());
 
@@ -126,6 +124,7 @@ public class FormController {
         this.bundle = bundle;
         updateLanguage();
     }
+
     @FXML
     public void setEnglish() {
         loadLanguage(new Locale("en"));
@@ -147,12 +146,13 @@ public class FormController {
             boardHeightString.setText(bundle.getString("slider.boardHeight"));
             boardDensityString.setText(bundle.getString("slider.boardDensity"));
             titleString.setText(bundle.getString("game.title"));
-            LOW.setText(bundle.getString("density.low"));
-            LOW.setToggleGroup(densityOfBoard);
-            MEDIUM.setText(bundle.getString("density.medium"));
-            MEDIUM.setToggleGroup(densityOfBoard);
-            HIGH.setText(bundle.getString("density.high"));
-            HIGH.setToggleGroup(densityOfBoard);
+            low.setText(bundle.getString("density.low"));
+            low.setToggleGroup(densityOfBoard);
+            medium.setText(bundle.getString("density.medium"));
+            medium.setToggleGroup(densityOfBoard);
+            high.setText(bundle.getString("density.high"));
+            high.setToggleGroup(densityOfBoard);
+            Main.getPrimaryStage().setTitle(bundle.getString("game.title"));
         }
     }
 }

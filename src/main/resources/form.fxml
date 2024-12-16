@@ -49,9 +49,9 @@
             </Label>
             <AnchorPane prefHeight="52.0" prefWidth="400.0">
                <children>
-                  <RadioButton fx:id="LOW" layoutX="49.0" layoutY="9.0" mnemonicParsing="false" text="low (10%)" textFill="#3232ff" />
-                  <RadioButton fx:id="MEDIUM" layoutX="151.0" layoutY="9.0" mnemonicParsing="false" selected="true" text="medium (30%)" textFill="#3232ff" />
-                  <RadioButton fx:id="HIGH" contentDisplay="RIGHT" layoutX="274.0" layoutY="9.0" mnemonicParsing="false" text="high (50%)" textFill="#3232ff" />
+                  <RadioButton fx:id="low" layoutX="49.0" layoutY="9.0" mnemonicParsing="false" text="low (10%)" textFill="#3232ff" />
+                  <RadioButton fx:id="medium" layoutX="151.0" layoutY="9.0" mnemonicParsing="false" selected="true" text="medium (30%)" textFill="#3232ff" />
+                  <RadioButton fx:id="high" contentDisplay="RIGHT" layoutX="274.0" layoutY="9.0" mnemonicParsing="false" text="high (50%)" textFill="#3232ff" />
                </children>
             </AnchorPane>
          </children>

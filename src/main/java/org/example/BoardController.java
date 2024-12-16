@@ -8,9 +8,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.io.FileNotFoundException;
 import java.util.ResourceBundle;
-import java.util.Scanner;
 
 public class BoardController {
 
@@ -73,7 +71,8 @@ public class BoardController {
             for (int j = 0; j < width; j++) {
                 Label label;
 
-                BooleanProperty cellProperty = GameOfLifeCellAdapter.createBooleanPropertyGameOfLifeCell(golb.getCell(j, i));
+                BooleanProperty cellProperty = GameOfLifeCellAdapter
+                        .createBooleanPropertyGameOfLifeCell(golb.getCell(j, i));
 
                 String[] separateString = converter.toString(cellProperty.get()).split(";");
                 label = new Label(separateString[0]);
