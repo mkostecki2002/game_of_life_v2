@@ -152,7 +152,7 @@ public class FormController {
             medium.setToggleGroup(densityOfBoard);
             high.setText(bundle.getString("density.high"));
             high.setToggleGroup(densityOfBoard);
-            Main.getPrimaryStage().setTitle(bundle.getString("game.title"));
+            Main.getPrimaryStage().setTitle(bundle.getString("initial.title"));
         }
     }
 }
