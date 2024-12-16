@@ -75,6 +75,12 @@ public class FormController {
 
     @FXML
     public void initialize() {
+        densityOfBoard = new ToggleGroup();
+
+        LOW.setToggleGroup(densityOfBoard);
+        MEDIUM.setToggleGroup(densityOfBoard);
+        HIGH.setToggleGroup(densityOfBoard);
+
         valueOfBoardWidth.setText("" + (int) boardWidthSlider.getValue());
 
         boardWidthSlider.valueProperty().addListener((observable, oldValue, newValue) -> {
