@@ -6,6 +6,8 @@ import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import javafx.stage.FileChooser;
 import javafx.stage.Stage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.File;
 import java.text.MessageFormat;
@@ -16,6 +18,7 @@ public class BoardController {
     GameOfLifeBoard golb;
     GameOfLifeCellStringConverter converter = new GameOfLifeCellStringConverter();
     FileChooser fileChooser = new FileChooser();
+    private static final Logger logger = LoggerFactory.getLogger(BoardController.class);
 
     @FXML
     private Menu file;
@@ -110,7 +113,8 @@ public class BoardController {
                 dao.write(golb);
             } catch (GameOfLifeFileException e) {
                 String message = MessageFormat.format(bundle.getString(e.getMessageKey()),e.getMessageArgs());
-                showAlert(bundle.getString("fileError"), message);
+                showAlert(bundle.getString("fileError"), message); //Chyba powinno być to ponizej zamiast tego
+                logger.error("Failed to save GameOfLifeBoard to file: {}", file.getAbsolutePath(), e);
             }
         }
     }
@@ -126,6 +130,7 @@ public class BoardController {
             } catch (GameOfLifeFileException e) {
                 String message = MessageFormat.format(bundle.getString(e.getMessageKey()),e.getMessageArgs());
                 showAlert(bundle.getString("fileError"), message);
+                logger.error("Failed to load GameOfLifeBoard from file: {}", file.getAbsolutePath(), e);
             }
         }
     }
