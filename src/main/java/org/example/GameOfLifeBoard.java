@@ -172,7 +172,7 @@ public class GameOfLifeBoard implements Serializable, Cloneable {
     }
 
     @Override
-    protected GameOfLifeBoard clone() throws CloneNotSupportedException {
+    protected GameOfLifeBoard clone() {
         GameOfLifeBoard clone = new GameOfLifeBoard(width, height, density, gols);
         List<List<GameOfLifeCell>> cloneBoard = new ArrayList<>();
         for (int i = 0; i < board.size(); i++) {

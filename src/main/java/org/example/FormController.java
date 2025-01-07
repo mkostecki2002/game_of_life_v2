@@ -54,10 +54,6 @@ public class FormController {
     @FXML
     private RadioButton high;
 
-    @FXML
-    private Button buttonEN;
-
-
     public enum OptionsOfDensity {
         LOW(10),
         MEDIUM(30),
@@ -109,14 +105,11 @@ public class FormController {
 
             boardController.setData(valueOfDensity,valueOfWidth,valueOfHeight,bundle);
 
-
             Stage stage = Main.getPrimaryStage();
             stage.getScene().setRoot(root);
             stage.setResizable(true);
             stage.setMaximized(true);
             stage.setTitle(bundle.getString("game.title"));
-
-
         }
     }
 

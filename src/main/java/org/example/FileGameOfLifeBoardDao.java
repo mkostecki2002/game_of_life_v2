@@ -13,20 +13,24 @@ class FileGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
     }
 
     @Override
-    public GameOfLifeBoard read() {
+    public GameOfLifeBoard read() throws GameOfLifeFileException {
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(fileName))) {
             return (GameOfLifeBoard) ois.readObject();
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            Object[] messageArgs = new Object[1];
+            messageArgs[0] = fileName;
+            throw new GameOfLifeFileException("fileError.loadFile", e, messageArgs);
         }
     }
 
     @Override
-    public void write(GameOfLifeBoard obj) {
+    public void write(GameOfLifeBoard obj) throws GameOfLifeFileException {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fileName))) {
             oos.writeObject(obj);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            Object[] messageArgs = new Object[1];
+            messageArgs[0] = fileName;
+            throw new GameOfLifeFileException("fileError.saveToFile", e, messageArgs);
         }
     }
 

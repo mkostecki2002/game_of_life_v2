@@ -8,6 +8,7 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
 import java.io.File;
+import java.text.MessageFormat;
 import java.util.ResourceBundle;
 
 public class BoardController {
@@ -107,9 +108,9 @@ public class BoardController {
             FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.getAbsolutePath());
             try {
                 dao.write(golb);
-            } catch (RuntimeException e) {
-                e.printStackTrace();
-                showAlert("Error", "Could not save the file!");
+            } catch (GameOfLifeFileException e) {
+                String message = MessageFormat.format(bundle.getString(e.getMessageKey()),e.getMessageArgs());
+                showAlert(bundle.getString("fileError"), message);
             }
         }
     }
@@ -122,9 +123,9 @@ public class BoardController {
             try {
                 golb = dao.read();
                 renderBoard();
-            } catch (RuntimeException e) {
-                e.printStackTrace();
-                showAlert("Error", "Could not load the file!");
+            } catch (GameOfLifeFileException e) {
+                String message = MessageFormat.format(bundle.getString(e.getMessageKey()),e.getMessageArgs());
+                showAlert(bundle.getString("fileError"), message);
             }
         }
     }

@@ -11,7 +11,10 @@ class GameOfLifeCellTest {
     FileGameOfLifeBoardDao dao = daoFactory.getFileGameOfLifeBoardDao("src/test/resources/GameOfLifeCellTest1.dat");
     GameOfLifeBoard golb = dao.read();
 
-/**
+    GameOfLifeCellTest() throws GameOfLifeFileException {
+    }
+
+    /**
  * Values of GameOfLifeCell objects of board golb
  * [false,false,false]
  * [true,false,false]

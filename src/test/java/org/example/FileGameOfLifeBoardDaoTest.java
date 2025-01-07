@@ -145,7 +145,7 @@ class FileGameOfLifeBoardDaoTest {
     }
 
     @Test
-    void writeAndReadTest(){
+    void writeAndReadTest() throws GameOfLifeFileException {
         Path pathOfTestData = Paths.get("src","test","resources","testFileGameOfLifeBoard.dat");
 
         FileGameOfLifeBoardDao dao = factory.getFileGameOfLifeBoardDao(pathOfTestData.toString());

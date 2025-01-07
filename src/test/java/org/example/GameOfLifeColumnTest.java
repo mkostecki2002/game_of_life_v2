@@ -8,6 +8,9 @@ class GameOfLifeColumnTest {
     FileGameOfLifeBoardDao dao = daoFactory.getFileGameOfLifeBoardDao("src/test/resources/GameOfLifeRowAndColumnTest1.dat");
     GameOfLifeBoard golb = dao.read();
 
+    GameOfLifeColumnTest() throws GameOfLifeFileException {
+    }
+
     /**
      * Values of GameOfLifeCell objects of board golb
      * [false,false,true]

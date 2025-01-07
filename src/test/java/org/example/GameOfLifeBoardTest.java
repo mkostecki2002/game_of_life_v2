@@ -26,6 +26,8 @@ class GameOfLifeBoardTest {
     GameOfLifeBoard golb2 = dao2.read();
     GameOfLifeBoard golb3 = dao3.read();
 
+    GameOfLifeBoardTest() throws GameOfLifeFileException {}
+
     @Test
     void GameOfLifeBoardConstructorTest(){
         List<List<GameOfLifeCell>> testBoard = Arrays.asList(
