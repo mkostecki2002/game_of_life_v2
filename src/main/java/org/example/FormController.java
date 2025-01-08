@@ -6,13 +6,16 @@ import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
-
 public class FormController {
+
+    private static final Logger logger = LoggerFactory.getLogger(FormController.class);
 
     @FXML
     private ResourceBundle bundle;
@@ -131,6 +134,7 @@ public class FormController {
     public void loadLanguage(Locale locale) {
         bundle = ResourceBundle.getBundle("bundle/lang", locale);
         updateLanguage();
+        logger.info("Language successfully changed to: {}", locale.getDisplayLanguage());
     }
 
     public void updateLanguage() {
