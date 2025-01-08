@@ -6,3 +6,5 @@
 2025-01-08 10:39:43 [JavaFX Application Thread] INFO  org.example.FormController - Language successfully changed to: polski
 2025-01-08 10:39:44 [JavaFX Application Thread] INFO  org.example.FormController - Language successfully changed to: polski
 2025-01-08 10:39:46 [JavaFX Application Thread] INFO  org.example.FormController - Language successfully changed to: angielski
+2025-01-08 11:29:27 [JavaFX Application Thread] INFO  org.example.Main - Starting application...
+2025-01-08 11:29:30 [JavaFX Application Thread] INFO  org.example.BoardController - Created GameOfLifeBoard with dimensions: 4x4 and density: 30
