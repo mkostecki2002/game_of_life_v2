@@ -49,6 +49,7 @@ public class BoardController {
 
     public void setData(int density, int width, int height, ResourceBundle bundle) {
         golb = new GameOfLifeBoard(width,height,density,new PlainGameOfLifeSimulator());
+        logger.info("Created GameOfLifeBoard with dimensions: {}x{} and density: {}", width, height, density);
         this.bundle = bundle;
         if (bundle != null) {
             file.setText(bundle.getString("menu.file"));
@@ -113,7 +114,7 @@ public class BoardController {
                 dao.write(golb);
             } catch (GameOfLifeFileException e) {
                 String message = MessageFormat.format(bundle.getString(e.getMessageKey()),e.getMessageArgs());
-                showAlert(bundle.getString("fileError"), message); //Chyba powinno być to ponizej zamiast tego
+                showAlert(bundle.getString("fileError"), message);
                 logger.error("Failed to save GameOfLifeBoard to file: {}", file.getAbsolutePath(), e);
             }
         }
