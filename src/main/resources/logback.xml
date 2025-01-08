@@ -7,7 +7,7 @@
     </appender>
 
     <appender name="FILE" class="ch.qos.logback.core.FileAppender">
-        <file>C:\Users\szymo\Desktop\Nowy folder (2)\lch_pn_1400_4\src\main\resources\Logs.log</file>
+        <file>src\main\resources\Logs\Logs.log</file>
         <encoder>
             <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
         </encoder>

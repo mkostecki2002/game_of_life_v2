@@ -112,10 +112,11 @@ public class BoardController {
             FileGameOfLifeBoardDao dao = new FileGameOfLifeBoardDao(file.getAbsolutePath());
             try {
                 dao.write(golb);
+                logger.info("Successfully saved GameOfLifeBoard to file: {}", file.getAbsolutePath());
             } catch (GameOfLifeFileException e) {
+                logger.error("Failed to save GameOfLifeBoard to file: {}", file.getAbsolutePath(), e);
                 String message = MessageFormat.format(bundle.getString(e.getMessageKey()),e.getMessageArgs());
                 showAlert(bundle.getString("fileError"), message);
-                logger.error("Failed to save GameOfLifeBoard to file: {}", file.getAbsolutePath(), e);
             }
         }
     }
@@ -128,10 +129,11 @@ public class BoardController {
             try {
                 golb = dao.read();
                 renderBoard();
+                logger.info("Successfully loaded GameOfLifeBoard from file: {}", file.getAbsolutePath());
             } catch (GameOfLifeFileException e) {
+                logger.error("Failed to load GameOfLifeBoard from file: {}", file.getAbsolutePath(), e);
                 String message = MessageFormat.format(bundle.getString(e.getMessageKey()),e.getMessageArgs());
                 showAlert(bundle.getString("fileError"), message);
-                logger.error("Failed to load GameOfLifeBoard from file: {}", file.getAbsolutePath(), e);
             }
         }
     }
