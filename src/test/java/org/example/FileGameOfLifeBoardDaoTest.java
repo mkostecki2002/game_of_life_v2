@@ -160,12 +160,12 @@ class FileGameOfLifeBoardDaoTest {
 
         //golb1 and golb2 should be equal
         Assertions.assertEquals(golb1,golb2);
-        Assertions.assertThrows(Exception.class,daoNotExisting::read);
+        Assertions.assertThrows(GameOfLifeFileException.class,daoNotExisting::read);
 
         pathOfTestData.toFile().setReadOnly();
 
         //Expect access denied
-        Assertions.assertThrows(Exception.class,()-> dao.write(golb2));
+        Assertions.assertThrows(GameOfLifeFileException.class,()-> dao.write(golb2));
 
         pathOfTestData.toFile().setWritable(true);
         pathOfTestData.toFile().setExecutable(true);
