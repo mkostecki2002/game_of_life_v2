@@ -9,9 +9,9 @@ import java.util.*;
 public class GameOfLifeBoard implements Serializable, Cloneable {
     private final GameOfLifeSimulator gols;
     private List<List<GameOfLifeCell>> board;
-    private int width;
-    private int height;
-    private int density;
+    private final int width;
+    private final int height;
+    private final int density;
 
     public GameOfLifeBoard(int width, int height, int density, GameOfLifeSimulator gols) {
         this.gols = gols;
@@ -128,6 +128,18 @@ public class GameOfLifeBoard implements Serializable, Cloneable {
             colList.add(this.getCell(x,i));
         }
         return new GameOfLifeColumn(colList);
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+
+    public int getDensity() {
+        return density;
     }
 
     @Override

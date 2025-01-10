@@ -5,10 +5,17 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class JdbcGameOfLifeBoardDaoTest {
+    GameOfLifeBoardDaoFactory daoFactory = new GameOfLifeBoardDaoFactory();
+    FileGameOfLifeBoardDao dao1 = daoFactory.getFileGameOfLifeBoardDao("src/test/resources/GameOfLifeBoardTest1.dat");
+    JdbcGameOfLifeBoardDao dao2 = daoFactory.getJdbcGameOfLifeBoardDao("jdbc:h2:~/testdb","","");
+    GameOfLifeBoard golb = dao1.read();
+
+    JdbcGameOfLifeBoardDaoTest() throws GameOfLifeFileException {
+    }
 
     @Test
-    void getConnection() {
-
+    void getConnection() throws GameOfLifeDatabaseException {
+        dao2.write(golb);
     }
 
 }
