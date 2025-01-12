@@ -2,6 +2,8 @@ package org.example;
 
 import org.junit.jupiter.api.Test;
 
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.util.Locale;
 import java.util.ResourceBundle;
 
@@ -26,4 +28,24 @@ class JdbcGameOfLifeBoardDaoTest {
 
     }
 
+    @Test
+    void writeWithoutCommit() throws GameOfLifeDatabaseException {
+        Connection connection = dao2.getConnection();
+        try {
+            connection.setAutoCommit(false);
+            dao2.write(golb);
+            connection.rollback();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Test
+    void writeWithInvalidConnection() {
+        JdbcGameOfLifeBoardDao dao = daoFactory.getJdbcGameOfLifeBoardDao("jdbc:invalid", "", "");
+        assertThrows(GameOfLifeDatabaseException.class, () -> dao.write(golb));
+    }
 }
+
+
+
