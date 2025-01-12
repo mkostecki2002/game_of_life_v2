@@ -19,6 +19,11 @@ class JdbcGameOfLifeBoardDaoTest {
     @Test
     void getConnection() throws GameOfLifeDatabaseException {
         dao2.write(golb);
+
+        GameOfLifeBoard readBoard = dao2.read();
+        assertEquals(golb, readBoard);
+        assertNotSame(golb, readBoard);
+
     }
 
 }

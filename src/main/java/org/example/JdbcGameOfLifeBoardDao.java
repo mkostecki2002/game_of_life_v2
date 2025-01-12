@@ -76,16 +76,18 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
     @Override
     public GameOfLifeBoard read() throws GameOfLifeDatabaseException {
-        String selectQueryBoard = "SELECT * FROM GAME_OF_LIFE_BOARDS";
-        String selectQueryValues = "SELECT * FROM GAME_OF_LIFE_VALUES_OF_BOARD";
-        List<GameOfLifeBoard> boards = new ArrayList<>();
+        String boardName = JOptionPane.showInputDialog(null, "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
+        String selectQueryBoard = "SELECT * FROM GAME_OF_LIFE_BOARDS WHERE NAME = ?";
+        String selectQueryValues = "SELECT gv.* FROM GAME_OF_LIFE_VALUES_OF_BOARD gv JOIN GAME_OF_LIFE_BOARDS g ON gv.ID_GAME_OF_LIFE_BOARD = g.ID WHERE g.NAME = ?";
         try (Connection connection = this.getConnection();
              PreparedStatement statement1 = connection.prepareStatement(selectQueryBoard);
              PreparedStatement statement2 = connection.prepareStatement(selectQueryValues)) {
+
+            statement1.setString(1, boardName);
+            statement2.setString(1, boardName);
             ResultSet resultSetBoards = statement1.executeQuery(selectQueryBoard);
             ResultSet resultSetValues = statement2.executeQuery(selectQueryValues);
-            while (resultSetBoards.next()) {
-                int boardId = resultSetBoards.getInt("ID");
+
                 int width = resultSetBoards.getInt("WIDTH");
                 int height = resultSetBoards.getInt("HEIGHT");
                 int density = resultSetBoards.getInt("DENSITY");
@@ -98,13 +100,11 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
                     boolean isAlive = resultSetValues.getBoolean("ISALIVE");
                     board.set(rowIndex,columnIndex,isAlive);
                 }
-                boards.add(board);
-            }
+            return board;
 
         } catch (SQLException e) {
             throw new GameOfLifeDatabaseException("some.bundle",e);
         }
-        return boards.getFirst();
     }
 
     @Override
