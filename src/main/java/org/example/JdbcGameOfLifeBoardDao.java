@@ -4,6 +4,7 @@ import org.apache.commons.lang3.ObjectUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.swing.*;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -31,15 +32,21 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
     @Override
     public void write(GameOfLifeBoard obj) throws GameOfLifeDatabaseException {
-        String queryBoard = "INSERT INTO GAME_OF_LIFE_BOARDS(WIDTH,HEIGHT,DENSITY) VALUES(?,?,?)";
+        String queryBoard = "INSERT INTO GAME_OF_LIFE_BOARDS(NAME) VALUES(?)";
         String queryBoardValues = "INSERT INTO GAME_OF_LIFE_VALUES_OF_BOARD(ROWINDEX,COLUMNINDEX,ISALIVE,ID_GAME_OF_LIFE_BOARD) " +
                 "VALUES(?,?,?,?)";
         try (Connection connection = this.getConnection();
-             PreparedStatement statement1 = connection.prepareStatement(queryBoard);
+             PreparedStatement statement1 = connection.prepareStatement(queryBoard,Statement.RETURN_GENERATED_KEYS);
              PreparedStatement statement2 = connection.prepareStatement(queryBoardValues)) {
-            statement1.setInt(1, obj.getWidth());
-            statement1.setInt(2, obj.getHeight());
-            statement1.setInt(3, obj.getDensity());
+
+            //DialogPane
+            String boardName = JOptionPane.showInputDialog(null, "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
+
+            if (!(boardName.isEmpty())) {
+                statement1.setString(1, boardName);
+            } else {
+                throw new GameOfLifeDatabaseException("bundle.valuecannotnull");
+            }
             statement1.executeUpdate();
 
             ResultSet generatedKeys = statement1.getGeneratedKeys();
