@@ -32,7 +32,7 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
     @Override
     public void write(GameOfLifeBoard obj) throws GameOfLifeDatabaseException {
-        String queryBoard = "INSERT INTO GAME_OF_LIFE_BOARDS(NAME) VALUES(?)";
+        String queryBoard = "INSERT INTO GAME_OF_LIFE_BOARDS(NAME,WIDTH,HEIGHT,DENSITY) VALUES(?,?,?,?)";
         String queryBoardValues = "INSERT INTO GAME_OF_LIFE_VALUES_OF_BOARD(ROWINDEX,COLUMNINDEX,ISALIVE,ID_GAME_OF_LIFE_BOARD) " +
                 "VALUES(?,?,?,?)";
         try (Connection connection = this.getConnection();
@@ -47,6 +47,9 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
             } else {
                 throw new GameOfLifeDatabaseException("bundle.valuecannotnull");
             }
+            statement1.setInt(2, obj.getWidth());
+            statement1.setInt(3, obj.getHeight());
+            statement1.setInt(4, obj.getDensity());
             statement1.executeUpdate();
 
             ResultSet generatedKeys = statement1.getGeneratedKeys();
