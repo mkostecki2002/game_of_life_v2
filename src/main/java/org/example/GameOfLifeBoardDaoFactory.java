@@ -1,7 +1,5 @@
 package org.example;
 
-import java.util.ResourceBundle;
-
 public class GameOfLifeBoardDaoFactory {
     FileGameOfLifeBoardDao getFileGameOfLifeBoardDao(String fileName) {
         return new FileGameOfLifeBoardDao(fileName);

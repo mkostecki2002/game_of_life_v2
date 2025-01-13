@@ -1,19 +1,17 @@
 package org.example;
 
-import org.apache.commons.lang3.ObjectUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import javax.swing.*;
 import java.sql.*;
-import java.util.ArrayList;
-import java.util.List;
+import javax.swing.*;
 
-public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
+public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
 
     String url;
     String username;
     String password;
+
     private static final Logger logger = LoggerFactory.getLogger(JdbcGameOfLifeBoardDao.class);
 
     public JdbcGameOfLifeBoardDao(String url, String username, String password) {
@@ -32,17 +30,19 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
     @Override
     public void write(GameOfLifeBoard obj) throws GameOfLifeDatabaseException {
-        String queryBoard = "INSERT INTO GAME_OF_LIFE_BOARDS(NAME,WIDTH,HEIGHT,DENSITY) VALUES(?,?,?,?)";
-        String queryBoardValues = "INSERT INTO GAME_OF_LIFE_VALUES_OF_BOARD(ROWINDEX,COLUMNINDEX,ISALIVE,ID_GAME_OF_LIFE_BOARD) " +
-                "VALUES(?,?,?,?)";
+        String queryBoard = "INSERT INTO GAME_OF_LIFE_BOARDS(NAME,WIDTH,HEIGHT,DENSITY)"
+                + " VALUES(?,?,?,?)";
+        String queryBoardValues = "INSERT INTO GAME_OF_LIFE_VALUES_OF_BOARD(ROWINDEX,COLUMNINDEX,"
+                + "ISALIVE,ID_GAME_OF_LIFE_BOARD) VALUES(?,?,?,?)";
         try (Connection connection = this.getConnection();
-             PreparedStatement statement1 = connection.prepareStatement(queryBoard,Statement.RETURN_GENERATED_KEYS);
+             PreparedStatement statement1 = connection.prepareStatement(
+                     queryBoard,Statement.RETURN_GENERATED_KEYS);
              PreparedStatement statement2 = connection.prepareStatement(queryBoardValues)) {
 
             //DialogPane
             String boardName = JOptionPane.showInputDialog(null, "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
 
-            if (!(boardName.isEmpty())) {
+            if (!boardName.isEmpty()) {
                 statement1.setString(1, boardName);
             } else {
                 throw new GameOfLifeDatabaseException("bundle.valuecannotnull");
@@ -76,31 +76,46 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
 
     @Override
     public GameOfLifeBoard read() throws GameOfLifeDatabaseException {
-        String boardName = JOptionPane.showInputDialog(null, "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
+        String boardName = JOptionPane.showInputDialog(null,
+                "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
         String selectQueryBoard = "SELECT * FROM GAME_OF_LIFE_BOARDS WHERE NAME = ?";
-        String selectQueryValues = "SELECT gv.* FROM GAME_OF_LIFE_VALUES_OF_BOARD gv JOIN GAME_OF_LIFE_BOARDS g ON gv.ID = g.ID WHERE g.NAME = ?";
+        String selectQueryValues = "SELECT gv.* FROM GAME_OF_LIFE_VALUES_OF_BOARD gv "
+                + "JOIN GAME_OF_LIFE_BOARDS g ON gv.ID = g.ID WHERE g.NAME = ?";
         try (Connection connection = this.getConnection();
-             PreparedStatement statement1 = connection.prepareStatement(selectQueryBoard);
-             PreparedStatement statement2 = connection.prepareStatement(selectQueryValues)) {
+             PreparedStatement statement1 = connection.prepareStatement(
+                     selectQueryBoard);
+             PreparedStatement statement2 = connection.prepareStatement(
+                     selectQueryValues)) {
 
             statement1.setString(1, boardName);
             statement2.setString(1, boardName);
-            //!!!Tu nie moze byc executeQuery() ; trzeba to inaczej rozwiazac
-            ResultSet resultSetBoards = statement1.executeQuery(selectQueryBoard);
-            ResultSet resultSetValues = statement2.executeQuery(selectQueryValues);
+            boolean boardExist = false;
+            int width = 0;
+            int height = 0;
+            int density = 0;
 
-                int width = resultSetBoards.getInt("WIDTH");
-                int height = resultSetBoards.getInt("HEIGHT");
-                int density = resultSetBoards.getInt("DENSITY");
+            try (ResultSet resultSetBoards = statement1.executeQuery()) {
+                if (resultSetBoards.next()) {
+                    boardExist = true;
+                    width = resultSetBoards.getInt("WIDTH");
+                    height = resultSetBoards.getInt("HEIGHT");
+                    density = resultSetBoards.getInt("DENSITY");
+                }
+            }
+
+            if (!boardExist) {
+                throw new GameOfLifeDatabaseException("bundle.valuecannotnull");
+            }
 
                 GameOfLifeBoard board = new GameOfLifeBoard(width, height, density, new PlainGameOfLifeSimulator());
-
+            try (ResultSet resultSetValues = statement2.executeQuery()) {
                 while (resultSetValues.next()) {
                     int rowIndex = resultSetValues.getInt("ROWINDEX");
                     int columnIndex = resultSetValues.getInt("COLUMNINDEX");
                     boolean isAlive = resultSetValues.getBoolean("ISALIVE");
-                    board.set(rowIndex,columnIndex,isAlive);
+                    board.set(rowIndex, columnIndex, isAlive);
                 }
+            }
             return board;
 
         } catch (SQLException e) {
