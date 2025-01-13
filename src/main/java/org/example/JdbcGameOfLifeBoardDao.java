@@ -78,13 +78,14 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard>{
     public GameOfLifeBoard read() throws GameOfLifeDatabaseException {
         String boardName = JOptionPane.showInputDialog(null, "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
         String selectQueryBoard = "SELECT * FROM GAME_OF_LIFE_BOARDS WHERE NAME = ?";
-        String selectQueryValues = "SELECT gv.* FROM GAME_OF_LIFE_VALUES_OF_BOARD gv JOIN GAME_OF_LIFE_BOARDS g ON gv.ID_GAME_OF_LIFE_BOARD = g.ID WHERE g.NAME = ?";
+        String selectQueryValues = "SELECT gv.* FROM GAME_OF_LIFE_VALUES_OF_BOARD gv JOIN GAME_OF_LIFE_BOARDS g ON gv.ID = g.ID WHERE g.NAME = ?";
         try (Connection connection = this.getConnection();
              PreparedStatement statement1 = connection.prepareStatement(selectQueryBoard);
              PreparedStatement statement2 = connection.prepareStatement(selectQueryValues)) {
 
             statement1.setString(1, boardName);
             statement2.setString(1, boardName);
+            //!!!Tu nie moze byc executeQuery() ; trzeba to inaczej rozwiazac
             ResultSet resultSetBoards = statement1.executeQuery(selectQueryBoard);
             ResultSet resultSetValues = statement2.executeQuery(selectQueryValues);
 
