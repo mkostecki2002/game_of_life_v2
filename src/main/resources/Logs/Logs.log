@@ -11,3 +11,7 @@
 2025-01-08 15:16:27 [JavaFX Application Thread] INFO  org.example.Main - Starting application...
 2025-01-10 14:32:32 [JavaFX Application Thread] INFO  org.example.Main - Starting application...
 2025-01-12 23:18:35 [main] ERROR org.example.JdbcGameOfLifeBoardDao - Couldn't get generated key
+2025-01-13 10:50:57 [main] INFO  org.example.JdbcGameOfLifeBoardDao - Board dimensions: width=0, height=0, density=0
+2025-01-13 10:51:47 [main] INFO  org.example.JdbcGameOfLifeBoardDao - JESTEM W TRY!
+2025-01-13 10:51:47 [main] INFO  org.example.JdbcGameOfLifeBoardDao - Board dimensions: width=0, height=0, density=0
+2025-01-13 10:53:36 [main] INFO  org.example.JdbcGameOfLifeBoardDao - Board dimensions: width=5, height=5, density=30

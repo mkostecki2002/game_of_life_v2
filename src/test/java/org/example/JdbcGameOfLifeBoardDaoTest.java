@@ -18,27 +18,27 @@ class JdbcGameOfLifeBoardDaoTest {
     JdbcGameOfLifeBoardDaoTest() throws GameOfLifeFileException {
     }
 
-//    @Test
-//    void getConnection() throws GameOfLifeDatabaseException {
-//        dao2.write(golb);
-//
-//        GameOfLifeBoard readBoard = dao2.read();
-//        assertEquals(golb, readBoard);
-//        assertNotSame(golb, readBoard);
-//
-//    }
-//
-//    @Test
-//    void writeWithoutCommit() throws GameOfLifeDatabaseException {
-//        Connection connection = dao2.getConnection();
-//        try {
-//            connection.setAutoCommit(false);
-//            dao2.write(golb);
-//            connection.rollback();
-//        } catch (SQLException e) {
-//            e.printStackTrace();
-//        }
-//    }
+    @Test
+    void getConnection() throws GameOfLifeDatabaseException {
+        dao2.write(golb);
+
+        GameOfLifeBoard readBoard = dao2.read();
+        assertEquals(golb, readBoard);
+        assertNotSame(golb, readBoard);
+
+    }
+
+    @Test
+    void writeWithoutCommit() throws GameOfLifeDatabaseException {
+        Connection connection = dao2.getConnection();
+        try {
+            connection.setAutoCommit(false);
+            dao2.write(golb);
+            connection.rollback();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 
     @Test
     void writeWithInvalidConnection() {

@@ -30,23 +30,31 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
 
     @Override
     public void write(GameOfLifeBoard obj) throws GameOfLifeDatabaseException {
+        String queryCheckBoard = "SELECT COUNT(*) AS COUNT FROM GAME_OF_LIFE_BOARDS WHERE NAME = ?";
         String queryBoard = "INSERT INTO GAME_OF_LIFE_BOARDS(NAME,WIDTH,HEIGHT,DENSITY)"
                 + " VALUES(?,?,?,?)";
         String queryBoardValues = "INSERT INTO GAME_OF_LIFE_VALUES_OF_BOARD(ROWINDEX,COLUMNINDEX,"
                 + "ISALIVE,ID_GAME_OF_LIFE_BOARD) VALUES(?,?,?,?)";
         try (Connection connection = this.getConnection();
-             PreparedStatement statement1 = connection.prepareStatement(
-                     queryBoard,Statement.RETURN_GENERATED_KEYS);
+             PreparedStatement checkStatement = connection.prepareStatement(queryCheckBoard);
+             PreparedStatement statement1 = connection.prepareStatement(queryBoard, Statement.RETURN_GENERATED_KEYS);
              PreparedStatement statement2 = connection.prepareStatement(queryBoardValues)) {
 
             //DialogPane
             String boardName = JOptionPane.showInputDialog(null, "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
 
-            if (!boardName.isEmpty()) {
-                statement1.setString(1, boardName);
-            } else {
+            if (boardName.isEmpty() || boardName == null) {
                 throw new GameOfLifeDatabaseException("bundle.valuecannotnull");
             }
+
+            checkStatement.setString(1, boardName);
+            try (ResultSet resultSet = checkStatement.executeQuery()) {
+                if (resultSet.next() && resultSet.getInt("COUNT") > 0) {
+                    throw new GameOfLifeDatabaseException("Plansza o podanej nazwie juÅ¼ istnieje.");
+                }
+            }
+
+            statement1.setString(1, boardName);
             statement1.setInt(2, obj.getWidth());
             statement1.setInt(3, obj.getHeight());
             statement1.setInt(4, obj.getDensity());
@@ -108,6 +116,8 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
             }
 
                 GameOfLifeBoard board = new GameOfLifeBoard(width, height, density, new PlainGameOfLifeSimulator());
+            logger.info("Board dimensions: width={}, height={}, density={}", width, height, density);
+
             try (ResultSet resultSetValues = statement2.executeQuery()) {
                 while (resultSetValues.next()) {
                     int rowIndex = resultSetValues.getInt("ROWINDEX");
