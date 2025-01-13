@@ -41,7 +41,8 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
              PreparedStatement statement2 = connection.prepareStatement(queryBoardValues)) {
 
             //DialogPane
-            String boardName = JOptionPane.showInputDialog(null, "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
+            String boardName = JOptionPane.showInputDialog(null, "Podaj nazwe planszy:", "ZAPIS",
+                    JOptionPane.PLAIN_MESSAGE);
 
             if (boardName.isEmpty() || boardName == null) {
                 throw new GameOfLifeDatabaseException("bundle.valuecannotnull");
@@ -85,7 +86,7 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
     @Override
     public GameOfLifeBoard read() throws GameOfLifeDatabaseException {
         String boardName = JOptionPane.showInputDialog(null,
-                "TYTUL", "Okno dialogowe", JOptionPane.PLAIN_MESSAGE);
+                "Podaj nazwe planszy:", "Wczytywanie planszy", JOptionPane.PLAIN_MESSAGE);
         String selectQueryBoard = "SELECT * FROM GAME_OF_LIFE_BOARDS WHERE NAME = ?";
         String selectQueryValues = "SELECT gv.* FROM GAME_OF_LIFE_VALUES_OF_BOARD gv "
                 + "JOIN GAME_OF_LIFE_BOARDS g ON gv.ID = g.ID WHERE g.NAME = ?";
@@ -123,7 +124,7 @@ public class JdbcGameOfLifeBoardDao implements Dao<GameOfLifeBoard> {
                     int rowIndex = resultSetValues.getInt("ROWINDEX");
                     int columnIndex = resultSetValues.getInt("COLUMNINDEX");
                     boolean isAlive = resultSetValues.getBoolean("ISALIVE");
-                    board.set(rowIndex, columnIndex, isAlive);
+                    board.set(columnIndex, rowIndex, isAlive);
                 }
             }
             return board;
