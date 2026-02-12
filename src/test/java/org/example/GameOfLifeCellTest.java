@@ -1,5 +1,10 @@
 package org.example;
 
+import org.example.dao.FileGameOfLifeBoardDao;
+import org.example.dao.GameOfLifeBoardDaoFactory;
+import org.example.data.GameOfLifeBoard;
+import org.example.data.GameOfLifeCell;
+import org.example.exceptions.GameOfLifeFileException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -23,11 +28,11 @@ class GameOfLifeCellTest {
     @Test
     void getterTestGameOfLifeCell() {
         GameOfLifeCell cell = golb.getCell(0,0);
-        cell.updateState(true);
+        cell.setValue(true);
 
         //Size of cell neighbors should be 8
         Assertions.assertEquals(8, cell.getNeighbors().size());
-        Assertions.assertTrue(cell.getCellValue());
+        Assertions.assertTrue(cell.getValue());
     }
 
     @Test
@@ -43,8 +48,8 @@ class GameOfLifeCellTest {
         Assertions.assertEquals(cellFalse1,cellFalse2);
 
         //Null object or object from different class not equals
-        Assertions.assertNotEquals(cellFalse1, null);
-        Assertions.assertNotEquals(cellFalse2, new Object());
+        Assertions.assertNotEquals(null, cellFalse1);
+        Assertions.assertNotEquals(new Object(), cellFalse2);
 
         Assertions.assertEquals(0,cellFalse1.compareTo(cellFalse2));
         Assertions.assertTrue(cellFalse2.compareTo(cellTrue) < 0);
@@ -53,7 +58,7 @@ class GameOfLifeCellTest {
     }
 
     @Test
-    void cloneTestGameOfLifeCell() throws CloneNotSupportedException {
+    void cloneTestGameOfLifeCell() {
         GameOfLifeCell original = golb.getCell(0,0);
         GameOfLifeCell clone = original.clone();
 

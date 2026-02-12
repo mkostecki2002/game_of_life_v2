@@ -1,5 +1,11 @@
 package org.example;
 
+import org.example.dao.FileGameOfLifeBoardDao;
+import org.example.dao.GameOfLifeBoardDaoFactory;
+import org.example.data.GameOfLifeBoard;
+import org.example.data.GameOfLifeCell;
+import org.example.data.PlainGameOfLifeSimulator;
+import org.example.exceptions.GameOfLifeFileException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -47,7 +53,7 @@ class GameOfLifeBoardTest {
 
         for (int i = 0; i < 3; i++){
             for (int j = 0; j < 2; j++){
-                if (golb1TestBoard.get(i).get(j).getCellValue() != golb2TestBoard.get(i).get(j).getCellValue()){
+                if (golb1TestBoard.get(i).get(j).getValue() != golb2TestBoard.get(i).get(j).getValue()){
                     counter++;
                 }
             }
@@ -66,13 +72,13 @@ class GameOfLifeBoardTest {
         List<List<GameOfLifeCell>> testBoard2 = golb1.getBoard();
 
         //Expected values of GameOfLifeCell based on rules of GameOfLife
-        Assertions.assertTrue(testBoard2.get(2).get(0).getCellValue());
-        Assertions.assertTrue(testBoard2.get(1).get(1).getCellValue());
+        Assertions.assertTrue(testBoard2.get(2).getFirst().getValue());
+        Assertions.assertTrue(testBoard2.get(1).get(1).getValue());
 
-        Assertions.assertFalse(testBoard2.get(4).get(4).getCellValue());
-        Assertions.assertFalse(testBoard2.get(2).get(2).getCellValue());
+        Assertions.assertFalse(testBoard2.get(4).get(4).getValue());
+        Assertions.assertFalse(testBoard2.get(2).get(2).getValue());
 
-        Assertions.assertFalse(testBoard2.get(2).get(1).getCellValue());
+        Assertions.assertFalse(testBoard2.get(2).get(1).getValue());
     }
 
     @Test
@@ -95,17 +101,17 @@ class GameOfLifeBoardTest {
         Assertions.assertNotEquals(golb1, golb2);
 
         //Object is null
-        Assertions.assertNotEquals(golb2, null);
+        Assertions.assertNotEquals(null, golb2);
 
         //Object has different class
-        Assertions.assertNotEquals(golb2, new Object());
+        Assertions.assertNotEquals(new Object(), golb2);
 
-        String resultToString = "GameOfLifeBoard [board=[GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=true]]," +
+        String resultToString = "GameOfLifeBoard [board=[GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=true]]," +
+                "[GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=true],GameOfLifeCell [value=true]]," +
+                "[GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=false]]," +
                 "[GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=true]]," +
-                "[GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=false]]," +
-                "[GameOfLifeCell [value=false],GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=false]]," +
-                "[GameOfLifeCell [value=true],GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=true],GameOfLifeCell [value=true]]]";
-        Assertions.assertEquals(golb1.toString(), resultToString);
+                "[GameOfLifeCell [value=true],GameOfLifeCell [value=true],GameOfLifeCell [value=false],GameOfLifeCell [value=false],GameOfLifeCell [value=true]]]";
+        Assertions.assertEquals(resultToString, golb1.toString());
 
         //HashCode test
         Assertions.assertNotEquals(golb1.hashCode(), golb2.hashCode());
@@ -124,7 +130,7 @@ class GameOfLifeBoardTest {
         List<List<GameOfLifeCell>> clonedBoard = cloned.getBoard();
 
         Assertions.assertEquals(originalBoard.size(), clonedBoard.size());
-        Assertions.assertEquals(originalBoard.get(0).size(), clonedBoard.get(0).size());
+        Assertions.assertEquals(originalBoard.getFirst().size(), clonedBoard.getFirst().size());
 
         // 3. Głębokie klonowanie - każda komórka powinna być nową instancją
         for (int i = 0; i < originalBoard.size(); i++) {
@@ -146,7 +152,7 @@ class GameOfLifeBoardTest {
 
         // Sprawdzenie sąsiadów
         for (int i = 0; i < cloned.getBoard().size(); i++) {
-            for (int j = 0; j < cloned.getBoard().get(0).size(); j++) {
+            for (int j = 0; j < cloned.getBoard().getFirst().size(); j++) {
                 GameOfLifeCell originalCell = golb1.getCell(j, i);
                 GameOfLifeCell clonedCell = cloned.getCell(j, i);
 

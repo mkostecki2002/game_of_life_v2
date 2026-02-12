@@ -1,5 +1,11 @@
 package org.example;
 
+import org.example.dao.FileGameOfLifeBoardDao;
+import org.example.dao.GameOfLifeBoardDaoFactory;
+import org.example.data.GameOfLifeBoard;
+import org.example.data.GameOfLifeCell;
+import org.example.data.GameOfLifeColumn;
+import org.example.exceptions.GameOfLifeFileException;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -22,8 +28,8 @@ class GameOfLifeColumnTest {
 
         GameOfLifeColumn colTest = golb.getColumn(0);
 
-        Assertions.assertEquals(colTest.countAliveCells(),1);
-        Assertions.assertEquals(colTest.countDeadCells(),2);
+        Assertions.assertEquals(1, colTest.countAliveCells());
+        Assertions.assertEquals(2, colTest.countDeadCells());
     }
 
     @Test
@@ -40,8 +46,8 @@ class GameOfLifeColumnTest {
         //Different values
         Assertions.assertNotEquals(colTest1,colTest3);
         //Object is null or object have different class
-        Assertions.assertNotEquals(colTest1,new Object());
-        Assertions.assertNotEquals(colTest1,null);
+        Assertions.assertNotEquals(new Object(), colTest1);
+        Assertions.assertNotEquals(null, colTest1);
 
         //toString tests
         String resultTest = "GameOfLifeColumn [alive cells=1, dead cells=2]";
@@ -52,17 +58,17 @@ class GameOfLifeColumnTest {
     }
 
     @Test
-    void cloneTest() throws CloneNotSupportedException {
+    void cloneTest() {
         GameOfLifeColumn original = golb.getColumn(0);
         GameOfLifeColumn cloned = original.clone();
 
         Assertions.assertNotSame(original, cloned);
-        Assertions.assertNotSame(original.getColumn(), cloned.getColumn());
+        Assertions.assertNotSame(original.column(), cloned.column());
         Assertions.assertEquals(original, cloned);
 
-        for (int i = 0; i < original.getColumn().size(); i++) {
-            GameOfLifeCell originalCell = original.getColumn().get(i);
-            GameOfLifeCell clonedCell = cloned.getColumn().get(i);
+        for (int i = 0; i < original.column().size(); i++) {
+            GameOfLifeCell originalCell = original.column().get(i);
+            GameOfLifeCell clonedCell = cloned.column().get(i);
 
             Assertions.assertNotSame(originalCell, clonedCell);
             Assertions.assertEquals(originalCell, clonedCell);

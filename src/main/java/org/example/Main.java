@@ -5,6 +5,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.example.controllers.FormController;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -15,7 +16,6 @@ import java.util.ResourceBundle;
 public class Main extends Application {
 
     private static Stage primaryStage;
-    private static ResourceBundle bundle;
     private static final Logger logger = LoggerFactory.getLogger(Main.class);
 
     @Override
@@ -23,7 +23,7 @@ public class Main extends Application {
         logger.info("Starting application...");
         primaryStage = stage;
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/form.fxml"));
-        bundle = ResourceBundle.getBundle("bundle/lang");
+        ResourceBundle bundle = ResourceBundle.getBundle("bundle/lang");
         loader.setResources(bundle);
 
         Parent root = loader.load();

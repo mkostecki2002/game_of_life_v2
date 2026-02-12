@@ -1,24 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.Menu?>
-<?import javafx.scene.control.MenuBar?>
-<?import javafx.scene.control.MenuItem?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<BorderPane style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.BoardController">
+<BorderPane style="-fx-background-color: black;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.controllers.BoardController">
    <center>
       <StackPane>
-         <children>
-            <GridPane fx:id="boardGrid" alignment="CENTER" />
-         </children>
+         <GridPane fx:id="boardGrid" alignment="CENTER"/>
       </StackPane>
    </center>
    <left>
@@ -29,44 +19,41 @@
    </right>
    <top>
       <VBox alignment="TOP_CENTER" BorderPane.alignment="CENTER">
-         <children>
-            <MenuBar>
-              <menus>
-                <Menu fx:id="file" mnemonicParsing="false" text="File">
-                  <items>
-                    <MenuItem fx:id="save" mnemonicParsing="false" onAction="#save" text="Save" />
-                        <MenuItem id="load" fx:id="load" mnemonicParsing="false" onAction="#load" text="Load" />
-                  </items>
-                </Menu>
-              </menus>
-            </MenuBar>
-            <Label fx:id="boardLabel" text="BOARD" textFill="GREEN">
-               <font>
-                  <Font size="24.0" />
-               </font>
-            </Label>
-         </children>
+         <MenuBar>
+            <Menu fx:id="file" mnemonicParsing="false" text="File">
+               <MenuItem fx:id="save" mnemonicParsing="false" onAction="#save" text="Save"/>
+               <MenuItem id="load" fx:id="load" mnemonicParsing="false" onAction="#load" text="Load"/>
+            </Menu>
+         </MenuBar>
+         <Label fx:id="boardLabel" text="BOARD" textFill="GREEN">
+            <font>
+               <Font size="24.0"/>
+            </font>
+         </Label>
       </VBox>
    </top>
    <bottom>
       <VBox alignment="TOP_CENTER" BorderPane.alignment="CENTER">
-         <children>
-            <Button fx:id="simulationButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" text="DO SIMULATION STEP" textAlignment="CENTER">
-               <VBox.margin>
-                  <Insets bottom="20.0" />
-               </VBox.margin>
-            </Button>
-            <Label text="o" textFill="GREEN">
-               <graphic>
-                  <Label fx:id="aliveCellsLabel" text="alive cells - " textFill="WHITE" />
-               </graphic>
-            </Label>
-            <Label text="x" textFill="BLUE">
-               <graphic>
-                  <Label fx:id="deadCellsLabel" text="dead cells - " textFill="WHITE" />
-               </graphic>
-            </Label>
-         </children>
+         <Button fx:id="toggleRunButton" alignment="CENTER" contentDisplay="CENTER" layoutX="10.0" layoutY="10.0"
+                 mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" onAction="#toggleRun" text="RUN"
+                 textAlignment="CENTER"/>
+         <Button fx:id="simulationButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false"
+                 nodeOrientation="LEFT_TO_RIGHT" onAction="#simulateStep" text="DO SIMULATION STEP"
+                 textAlignment="CENTER">
+            <VBox.margin>
+               <Insets bottom="20.0"/>
+            </VBox.margin>
+         </Button>
+         <Label text="o" textFill="GREEN">
+            <graphic>
+               <Label fx:id="aliveCellsLabel" text="alive cells - " textFill="WHITE"/>
+            </graphic>
+         </Label>
+         <Label text="x" textFill="BLUE">
+            <graphic>
+               <Label fx:id="deadCellsLabel" text="dead cells - " textFill="WHITE"/>
+            </graphic>
+         </Label>
       </VBox>
    </bottom>
 </BorderPane>
